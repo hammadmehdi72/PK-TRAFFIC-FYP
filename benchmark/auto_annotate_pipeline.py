@@ -31,8 +31,9 @@ import google.generativeai as genai
 # ==================== CONFIGURATION ====================
 API_KEY        = "AQ.Ab8RN6Lb4hFmqVf9ZgEv2SAzHm9R0s3bfYP5HlQgs-yKMXFuRQ"
 MODEL_NAME     = "gemini-3.6-flash"
-IMAGES_DIR     = r"C:\Users\mehdi\Desktop\FYP\images"
-OUTPUT_DIR     = r"C:\Users\mehdi\Desktop\FYP\annotated_dataset"
+DATA_ROOT = os.environ.get("PK_TRAFFIC_ROOT", ".")  # folder that holds the raw images and benchmark folders (not in this repo)
+IMAGES_DIR     = os.path.join(DATA_ROOT, r"images")
+OUTPUT_DIR     = os.path.join(DATA_ROOT, r"annotated_dataset")
 
 LABELS_DIR     = os.path.join(OUTPUT_DIR, "labels")
 PREVIEWS_DIR   = os.path.join(OUTPUT_DIR, "previews")

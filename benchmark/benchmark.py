@@ -25,8 +25,9 @@ GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 #  YOUR FOLDERS
 # ═══════════════════════════════════════════════════════════
 
-IMAGE_FOLDER  = r"C:\Users\mehdi\Desktop\FYP\images"
-OUTPUT_FOLDER = r"C:\Users\mehdi\Desktop\FYP\results"
+DATA_ROOT = os.environ.get("PK_TRAFFIC_ROOT", ".")  # folder that holds the raw images and benchmark folders (not in this repo)
+IMAGE_FOLDER  = os.path.join(DATA_ROOT, r"images")
+OUTPUT_FOLDER = os.path.join(DATA_ROOT, r"results")
 
 # ═══════════════════════════════════════════════════════════
 #  DELAY BETWEEN IMAGES (seconds)
@@ -144,13 +145,13 @@ def load_ground_truth():
     gt_path = os.path.join(os.path.dirname(IMAGE_FOLDER), "ground_truth.csv")
     gt = {}
     if not os.path.exists(gt_path):
-        print("⚠️  No ground_truth.csv found — saving responses only\n")
+        print(" No ground_truth.csv found — saving responses only\n")
         return gt
     with open(gt_path, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             fname = row["filename"].strip()
             gt[fname] = {cls: int(row.get(cls, 0)) for cls in VEHICLE_CLASSES}
-    print(f"✅ Ground truth loaded — {len(gt)} images\n")
+    print(f"Ground truth loaded — {len(gt)} images\n")
     return gt
 
 # ───────────────────────────────────────────────────────────
@@ -166,16 +167,16 @@ def run_benchmark():
     ])
 
     if not images:
-        print(f"❌ No images found in {IMAGE_FOLDER}")
+        print(f"No images found in {IMAGE_FOLDER}")
         return
 
     ground_truth = load_ground_truth()
 
-    print(f"✅ Found {len(images)} images")
-    print(f"✅ Model: Gemini 2.0 Flash")
-    print(f"✅ Delay: {DELAY_SECONDS}s between images (rate limit)")
+    print(f"Found {len(images)} images")
+    print(f"Model: Gemini 2.0 Flash")
+    print(f"Delay: {DELAY_SECONDS}s between images (rate limit)")
     est = len(images) * DELAY_SECONDS // 60
-    print(f"⏱️  Estimated time: ~{est} minutes")
+    print(f"⏱ Estimated time: ~{est} minutes")
     print(f"{'─'*55}\n")
 
     timestamp   = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -213,14 +214,14 @@ def run_benchmark():
                 metrics_log["recall"].append(met["recall"])
                 metrics_log["f1"].append(met["f1"])
                 metrics_log["hallucinations"] += met["hallucination"]
-                print(f"   ✓ {elapsed}s | F1: {met['f1']} | Halluc: {met['hallucination']} | {response_text[:50]}...")
+                print(f"   {elapsed}s | F1: {met['f1']} | Halluc: {met['hallucination']} | {response_text[:50]}...")
             else:
-                print(f"   ✓ {elapsed}s | {response_text[:70]}...")
+                print(f"   {elapsed}s | {response_text[:70]}...")
 
             metrics_log["total"] += 1
 
         except Exception as e:
-            print(f"   ✗ ERROR: {e}")
+            print(f"   ERROR: {e}")
             row["response"] = f"ERROR: {e}"
             metrics_log["errors"] += 1
 
@@ -229,7 +230,7 @@ def run_benchmark():
         # Auto-save every 10 images
         if (i + 1) % 10 == 0:
             _save_csv(all_results, raw_rows, timestamp)
-            print(f"\n   💾 Progress saved — {i+1}/{len(images)} done\n")
+            print(f"\n   Progress saved — {i+1}/{len(images)} done\n")
 
         # Wait before next image to avoid rate limit
         if i < len(images) - 1:
@@ -282,7 +283,7 @@ def _print_summary(log):
     print(f"  Avg F1 Score     : {f1}")
     print(f"  Hallucination    : {hr}")
     print(f"{'═'*55}")
-    print(f"\n✅ Results saved to: {OUTPUT_FOLDER}\n")
+    print(f"\nResults saved to: {OUTPUT_FOLDER}\n")
 
 # ───────────────────────────────────────────────────────────
 

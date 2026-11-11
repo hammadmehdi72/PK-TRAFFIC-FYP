@@ -21,7 +21,8 @@ from PIL import Image, ImageDraw
 from ultralytics import YOLO
 import cv2
 
-BASE_DIR = r"C:\Users\mehdi\Desktop\FYP"
+DATA_ROOT = os.environ.get("PK_TRAFFIC_ROOT", ".")  # folder that holds the raw images and benchmark folders (not in this repo)
+BASE_DIR = DATA_ROOT
 COND_BASE = os.path.join(BASE_DIR, "Organized_Benchmark_Dataset", "02_By_Traffic_Condition")
 MANIFEST_OUT = os.path.join(COND_BASE, "Condition_Benchmark_Manifest.csv")
 

@@ -6,9 +6,10 @@ import shutil
 import cv2
 from collections import defaultdict, Counter
 
-SOURCE_COCO = r"C:\Users\mehdi\Desktop\FYP\Traffic classification.coco\test\_annotations.coco.json"
-SOURCE_IMG_DIR = r"C:\Users\mehdi\Desktop\FYP\Traffic classification.coco\test"
-BENCH_DIR = r"C:\Users\mehdi\Desktop\FYP\benchmark_traffic_roboflow"
+DATA_ROOT = os.environ.get("PK_TRAFFIC_ROOT", ".")  # folder that holds the raw images and benchmark folders (not in this repo)
+SOURCE_COCO = os.path.join(DATA_ROOT, r"Traffic classification.coco\test\_annotations.coco.json")
+SOURCE_IMG_DIR = os.path.join(DATA_ROOT, r"Traffic classification.coco\test")
+BENCH_DIR = os.path.join(DATA_ROOT, r"benchmark_traffic_roboflow")
 
 IMAGES_DIR = os.path.join(BENCH_DIR, "images")
 LABELS_DIR = os.path.join(BENCH_DIR, "labels")

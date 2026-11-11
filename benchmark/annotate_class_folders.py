@@ -13,7 +13,8 @@ import csv
 from collections import defaultdict
 from PIL import Image, ImageDraw
 
-BASE_DIR = r"C:\Users\mehdi\Desktop\FYP"
+DATA_ROOT = os.environ.get("PK_TRAFFIC_ROOT", ".")  # folder that holds the raw images and benchmark folders (not in this repo)
+BASE_DIR = DATA_ROOT
 CLASS_DIR = os.path.join(BASE_DIR, "Organized_Benchmark_Dataset", "01_By_Vehicle_Class")
 GT_JSON = os.path.join(BASE_DIR, "benchmark_all", "ground_truth.json")
 INDEX_CSV = os.path.join(BASE_DIR, "Organized_Benchmark_Dataset", "01_GroundTruth_By_Class_Index.csv")

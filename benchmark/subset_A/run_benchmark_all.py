@@ -14,14 +14,15 @@ import base64
 import time
 import argparse
 
-BENCH_DIR = r"C:\Users\mehdi\Desktop\FYP\benchmark_all"
+DATA_ROOT = os.environ.get("PK_TRAFFIC_ROOT", ".")  # folder that holds the raw images and benchmark folders (not in this repo)
+BENCH_DIR = os.path.join(DATA_ROOT, r"benchmark_all")
 IMAGES_DIR = os.path.join(BENCH_DIR, "images")
 GPT4O_OUTPUT = os.path.join(BENCH_DIR, "gpt4o_replies.json")
 CLAUDE_OUTPUT = os.path.join(BENCH_DIR, "claude_replies.json")
 
 # Preload existing 88 replies from roboflow folder if not yet copied
-EXISTING_GPT = r"C:\Users\mehdi\Desktop\FYP\roboflow\gpt4o_replies.json"
-EXISTING_CLAUDE = r"C:\Users\mehdi\Desktop\FYP\roboflow\claude_replies.json"
+EXISTING_GPT = os.path.join(DATA_ROOT, r"roboflow\gpt4o_replies.json")
+EXISTING_CLAUDE = os.path.join(DATA_ROOT, r"roboflow\claude_replies.json")
 
 VEHICLE_CLASSES = "car, motorcycle, auto_rickshaw, cycle_rickshaw, bus, truck, qingqi, van, cart"
 

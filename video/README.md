@@ -1,0 +1,25 @@
+# Defense video
+
+`PK-Traffic_Defense_Video_v3.mp4`: 83 s, 1920×1080, 30 fps, H.264 with AAC audio. Captions and soft background music, no narration, so it can play behind a live presentation.
+
+## Contents
+| Time | Section |
+|---|---|
+| 0:00 | Title |
+| 0:06 | 01 The problem: auto-rickshaw, qingqi and donkey cart, classes that COCO lacks |
+| 0:14 | 02 Our approach: dataset → fine-tuning → held-out test; five systems |
+| 0:22 | 03 The test set: 427 images, 3,941 vehicles, 3 cities, 100 night images |
+| 0:28 | 04 Results: counting error with 95% intervals and paired tests |
+| 0:38 | 05 Limitations: qingqi and donkey cart recognition |
+| 0:44 | 06 Detection demo: four recorded clips of YOLO26m with ByteTrack |
+| 1:00 | 07 Conclusion |
+| 1:09 | 08 Next steps |
+| 1:16 | End card |
+
+## How it was made
+- Every frame is drawn programmatically with Pillow and OpenCV and encoded with ffmpeg. The source is in `source/build_video3.py` (`preview` renders key frames, `render` renders the full video). Paths at the top of the script must be set to local copies of the clips, logo and fonts.
+- The demo clips are real output of the fine-tuned YOLO26m, produced with `dashboard/core.py`. Demo moments were chosen after running the model once per second on eight street clips. A detection is drawn only after it has been tracked for 3 frames with an average confidence of at least 0.5.
+- Every figure and claim in the video was checked against `paper/main.tex`, `results/all_models_subsetB_stats.txt` and `results/subsetB_per_image.csv`.
+
+## Credits
+Demo footage and vehicle photos come from public YouTube street videos of Pakistan and are used for demonstration only. The FCCU logo belongs to Forman Christian College (A Chartered University).

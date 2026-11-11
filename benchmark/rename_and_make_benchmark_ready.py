@@ -4,8 +4,9 @@ import re
 import csv
 from collections import defaultdict, Counter
 
-VIS_DIR = r"C:\Users\mehdi\Desktop\FYP\Traffic classification.coco\visual_annotations"
-COCO_PATH = r"C:\Users\mehdi\Desktop\FYP\Traffic classification.coco\test\_annotations.coco.json"
+DATA_ROOT = os.environ.get("PK_TRAFFIC_ROOT", ".")  # folder that holds the raw images and benchmark folders (not in this repo)
+VIS_DIR = os.path.join(DATA_ROOT, r"Traffic classification.coco\visual_annotations")
+COCO_PATH = os.path.join(DATA_ROOT, r"Traffic classification.coco\test\_annotations.coco.json")
 
 LABELS_DIR = os.path.join(VIS_DIR, "labels")
 os.makedirs(LABELS_DIR, exist_ok=True)

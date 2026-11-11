@@ -4,7 +4,8 @@ import csv
 import re
 from collections import defaultdict
 
-BENCH_DIR = r"C:\Users\mehdi\Desktop\FYP\benchmark_traffic_roboflow"
+DATA_ROOT = os.environ.get("PK_TRAFFIC_ROOT", ".")  # folder that holds the raw images and benchmark folders (not in this repo)
+BENCH_DIR = os.path.join(DATA_ROOT, r"benchmark_traffic_roboflow")
 COCO_PATH = os.path.join(BENCH_DIR, "_annotations.coco.json")
 GPT_PATH = os.path.join(BENCH_DIR, "gpt4o_replies.json")
 CLAUDE_PATH = os.path.join(BENCH_DIR, "claude_replies.json")

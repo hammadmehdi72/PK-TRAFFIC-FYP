@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use PK-Traffic, please cite it as below."
+title: "PK-Traffic: Benchmarking Vision-Language Models on Pakistani Traffic Scenes"
+type: software
+authors:
+  - family-names: Mehdi
+    given-names: Hammad
+    affiliation: "Forman Christian College (A Chartered University), Lahore"
+  - family-names: Bhatti
+    given-names: Anique
+    affiliation: "Forman Christian College (A Chartered University), Lahore"
+  - family-names: Nisar
+    given-names: Umber
+    affiliation: "Forman Christian College (A Chartered University), Lahore"
+date-released: 2026-11-11
+keywords:
+  - vehicle counting
+  - vision-language models
+  - YOLO26
+  - Qwen2-VL
+  - Pakistan
+  - traffic

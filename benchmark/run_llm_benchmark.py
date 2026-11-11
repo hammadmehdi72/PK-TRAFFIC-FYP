@@ -19,7 +19,8 @@ import base64
 import time
 
 # ============ CONFIG â€” EDIT THESE ============
-IMAGES_FOLDER = r"C:\Users\mehdi\Desktop\FYP\roboflow\groundthruth\valid"  # switch to ...\train for the real run
+DATA_ROOT = os.environ.get("PK_TRAFFIC_ROOT", ".")  # folder that holds the raw images and benchmark folders (not in this repo)
+IMAGES_FOLDER = os.path.join(DATA_ROOT, r"roboflow\groundthruth\valid")  # switch to ...\train for the real run
 OUTPUT_GPT4O = "gpt4o_replies.json"
 OUTPUT_CLAUDE = "claude_replies.json"
 
@@ -31,11 +32,11 @@ VEHICLE_CLASSES = "car, motorcycle, auto_rickshaw, cycle_rickshaw, bus, truck, q
 # Few-shot example images â€” replace with 2 real images + their correct answers from your dataset
 FEWSHOT_EXAMPLES = [
     {
-        "image_path": r"C:\Users\mehdi\Desktop\FYP\roboflow\groundthruth\valid\EXAMPLE_IMAGE_1.jpg",
+        "image_path": os.path.join(DATA_ROOT, r"roboflow\groundthruth\valid\EXAMPLE_IMAGE_1.jpg"),
         "answer": "car: 3\nmotorcycle: 2\nauto_rickshaw: 1"
     },
     {
-        "image_path": r"C:\Users\mehdi\Desktop\FYP\roboflow\groundthruth\valid\EXAMPLE_IMAGE_2.jpg",
+        "image_path": os.path.join(DATA_ROOT, r"roboflow\groundthruth\valid\EXAMPLE_IMAGE_2.jpg"),
         "answer": "bus: 1\ntruck: 2\nvan: 1\nmotorcycle: 4"
     }
 ]

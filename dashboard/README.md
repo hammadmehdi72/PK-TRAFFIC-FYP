@@ -1,33 +1,33 @@
-# PK-Traffic live detector (for the laptop)
+# PK-Traffic live detector
 
-A small web app that runs on your own PC. You give it a photo or a video, your fine-tuned YOLO26 draws the boxes
-(**red = qingqi, yellow = donkey cart**), and it shows the counts and charts.
-The third tab shows the saved benchmark results (GPT-4o, Claude, Qwen, YOLO26) from the paper.
+A Streamlit application that runs the fine-tuned YOLO26m detector on photos and videos of Pakistani street traffic, and shows the saved benchmark results. Qingqi detections are drawn in red, donkey carts in yellow, and all other vehicles in green.
 
-## How to start (Windows)
-1. Install Python 3.10, 3.11 or 3.12 from python.org if you do not have it (tick "Add Python to PATH").
-2. Keep this folder `dashboard` inside `FYP`, next to `yolo26_best.pt`.
-3. Double-click **run_dashboard.bat**.
-   * First time: it installs what it needs (a few minutes, needs internet). After that it starts fast.
-   * A browser tab opens. If it does not, open http://localhost:8501
-4. To stop: close the black window.
+## Features
+| Tab | Description |
+|---|---|
+| **Photo** | Upload an image or capture one from the camera; boxes, per-class counts, bar chart, optional heat map, download of the annotated image |
+| **Video** | Detection with ByteTrack tracking. A vehicle is counted once, after it has been tracked for at least *N* frames (default 3) with an average confidence of at least the chosen threshold (default 0.5); its class is a confidence-weighted vote over all its frames. Optional counting line, heat map of where vehicles were, time-series chart, and download of the annotated video |
+| **Benchmark results** | Scoreboard, per-class F1, per-image errors and paired comparisons for all five models on Subset B, read from `data/*.csv` |
 
-## What you can do
-* **Photo tab**: upload a photo (or use the camera). See boxes, counts, a bar chart. Download the result.
-* **Video tab**: upload a clip. The model tracks every vehicle (ByteTrack), so one vehicle keeps one ID.
-  You get the annotated video, a table of how many different vehicles per class, and a chart over time.
-  Tip: for the exhibition, use clips of 10-20 seconds. Without a GPU, one second of video takes a few seconds to process,
-  so prepare the videos before the defense and show the saved result.
-* **Benchmark tab**: scoreboard, F1 per class, photo-by-photo errors, paired tests. Numbers come from `data/*.csv`.
+Speed presets (Fast, Balanced, Accurate) trade input resolution and frame stride for speed. A GPU is used automatically when available, with half precision.
 
-## When the new model (v2) is ready
-Copy `yolo26v2_best.pt` into `FYP` (or into this folder). Refresh the page, then choose it in the left panel. No code change.
+## Quick start (Windows)
+1. Install Python 3.10-3.12 (select "Add Python to PATH").
+2. Double-click `run_dashboard.bat`. The first run creates a virtual environment and installs `requirements.txt`; later runs start immediately.
+3. The app opens in the browser at http://localhost:8501. The model file `models/yolo26_best.pt` is found automatically; any other `.pt` file can be chosen in the sidebar.
+
+Other platforms: `pip install -r requirements.txt` and then `streamlit run app.py`.
 
 ## Files
-* `app.py` - the screens. `core.py` - drawing, tracking and score code. `data/` - saved benchmark tables.
-* `requirements.txt` - what the .bat installs.
+| File | Content |
+|---|---|
+| `app.py` | user interface |
+| `core.py` | detection, tracking, count-once logic, drawing, heat maps and benchmark calculations (no Streamlit dependency, so it can be imported by other scripts) |
+| `data/` | saved Subset B results used by the benchmark tab |
+| `requirements.txt`, `run_dashboard.bat` | dependencies and Windows launcher |
 
-## Honest notes
-* The benchmark tab is **count-based** (right number of each vehicle type in a photo), not box-position-based.
-* The live tabs only run YOLO26. GPT-4o, Claude and Qwen need an API or a GPU, so they are shown from saved results.
-* A different class list is fine: the app reads the class names from the model file.
+## Notes
+- The benchmark tab reports **count-based** metrics (correct number of each vehicle type per image), the protocol used in the paper.
+- Only YOLO26m runs live. GPT-4o, Claude and Qwen2-VL results are shown from the saved evaluation.
+- ByteTrack needs the `lap` package. On machines where its compiled library is blocked (for example by Windows Application Control), `core.py` falls back to an equivalent pure NumPy assignment solver.
+- The class list is read from the model file, so a retrained model (for example YOLO26 v2) works without code changes.

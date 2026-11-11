@@ -8,7 +8,8 @@ from collections import defaultdict
 import openai
 import anthropic
 
-BENCH_DIR = r"C:\Users\mehdi\Desktop\FYP\benchmark_traffic_roboflow"
+DATA_ROOT = os.environ.get("PK_TRAFFIC_ROOT", ".")  # folder that holds the raw images and benchmark folders (not in this repo)
+BENCH_DIR = os.path.join(DATA_ROOT, r"benchmark_traffic_roboflow")
 IMAGES_DIR = os.path.join(BENCH_DIR, "images")
 COCO_PATH = os.path.join(BENCH_DIR, "_annotations.coco.json")
 

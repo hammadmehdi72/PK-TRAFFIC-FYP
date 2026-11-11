@@ -18,7 +18,8 @@ import base64
 import time
 import argparse
 
-BENCH_DIR = r"C:\Users\mehdi\Desktop\FYP\benchmark_new_500_random"
+DATA_ROOT = os.environ.get("PK_TRAFFIC_ROOT", ".")  # folder that holds the raw images and benchmark folders (not in this repo)
+BENCH_DIR = os.path.join(DATA_ROOT, r"benchmark_new_500_random")
 IMAGES_DIR = os.path.join(BENCH_DIR, "images")
 GPT4O_OUTPUT = os.path.join(BENCH_DIR, "gpt4o_replies.json")
 CLAUDE_OUTPUT = os.path.join(BENCH_DIR, "claude_replies.json")

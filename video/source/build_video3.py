@@ -1,5 +1,5 @@
 # Builder for PK-Traffic_Defense_Video_v3.mp4 (Python + Pillow + OpenCV + ffmpeg).
-# Paths at the top point to the machine it was rendered on; change CLIPS / RAW / LOGO / FONT_DIR to run it elsewhere.
+# Set CLIPS / RAW / LOGO / FONT_DIR below to local copies of the clips, logo and the Inter font before running.
 # Usage: python build_video3.py preview   |   python build_video3.py render
 """PK-Traffic FYP defense video, v2 (professional cut with the FCCU logo).
 python3 build_video2.py preview   -> key frames in ./prev
@@ -12,9 +12,9 @@ import cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CLIPS = "/mnt/user-data/uploads/FYP/video_defense/clips_v3/"
-RAW = "/mnt/user-data/uploads/FYP/lahore_traffic_videos/"
-LOGO = "/mnt/user-data/uploads/Downloads/blue-logo-scl2.png"
+CLIPS = "clips_v3/"            # tracked demo clips and vehicle photo crops
+RAW = "street_clips/"           # original street clips (title background)
+LOGO = "fccu_logo.png"          # official FCCU logo (transparent PNG)
 FONT_DIR = "/usr/share/fonts/opentype/inter/"
 W, H, FPS = 1920, 1080, 30
 XF = 0.6                      # crossfade between scenes (s)

@@ -17,8 +17,9 @@ from pathlib import Path
 
 # ============ CONFIG — PASTE YOUR NEW KEY HERE ============
 GEMINI_API_KEY  = "AQ.Ab8RN6Lb4hFmqVf9ZgEv2SAzHm9R0s3bfYP5HlQgs-yKMXFuRQ"
-IMAGES_FOLDER   = r"C:\Users\mehdi\Desktop\FYP\roboflow\groundthruth\valid"
-OUTPUT_FILE     = r"C:\Users\mehdi\Desktop\FYP\roboflow\gemini_replies.json"
+DATA_ROOT = os.environ.get("PK_TRAFFIC_ROOT", ".")  # folder that holds the raw images and benchmark folders (not in this repo)
+IMAGES_FOLDER   = os.path.join(DATA_ROOT, r"roboflow\groundthruth\valid")
+OUTPUT_FILE     = os.path.join(DATA_ROOT, r"roboflow\gemini_replies.json")
 # ==========================================================
 
 VEHICLE_CLASSES = "car, motorcycle, auto_rickshaw, cycle_rickshaw, bus, truck, qingqi, van, cart"
@@ -42,11 +43,11 @@ Format: vehicle_type: count"""
 # Few-shot examples — update filenames to real images from your valid folder
 FEWSHOT_EXAMPLES = [
     {
-        "image_path": r"C:\Users\mehdi\Desktop\FYP\roboflow\groundthruth\valid\EXAMPLE_IMAGE_1.jpg",
+        "image_path": os.path.join(DATA_ROOT, r"roboflow\groundthruth\valid\EXAMPLE_IMAGE_1.jpg"),
         "answer": "car: 3\nmotorcycle: 2\nauto_rickshaw: 1"
     },
     {
-        "image_path": r"C:\Users\mehdi\Desktop\FYP\roboflow\groundthruth\valid\EXAMPLE_IMAGE_2.jpg",
+        "image_path": os.path.join(DATA_ROOT, r"roboflow\groundthruth\valid\EXAMPLE_IMAGE_2.jpg"),
         "answer": "bus: 1\ntruck: 2\nvan: 1\nmotorcycle: 4"
     }
 ]

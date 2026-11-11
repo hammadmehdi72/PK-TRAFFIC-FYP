@@ -6,7 +6,7 @@ os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results
 np.random.seed(0)
 C=['car','motorcycle','auto_rickshaw','bus','truck','qingqi','donkey_cart','bicycle']
 SRC='../benchmark/subset_B/compute_metrics_500.py'
-ns={}; exec(open(SRC).read().split('def compute_metrics')[0].replace('BENCH_DIR = r"C:\\Users\\mehdi\\Desktop\\FYP\\benchmark_new_500_random"','BENCH_DIR="benchmark_new_500_random"'),ns)
+ns={}; exec(open(SRC).read().split('def compute_metrics')[0],ns)
 parse=ns['parse_llm_reply']
 d=pd.read_csv('ALL_CORRECTLY_BENCHMARKED_DATA_REPLIES.csv'); d=d[d.is_annotated==True]
 b=d[d.phase.str.contains('Phase 1')].copy().reset_index(drop=True)

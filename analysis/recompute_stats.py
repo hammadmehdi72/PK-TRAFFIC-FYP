@@ -1,4 +1,6 @@
 import os
+import os
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results'))  # data files live in results/
 import pandas as pd, numpy as np, re, json, math, sys
 from collections import defaultdict
 sys.path.insert(0,'.')
@@ -13,8 +15,8 @@ def P(m,c): return f"{m}_zs_{pm.get(c,c)}"
 for m in ['gpt4o','claude']:
     for c in C: d[f'{m}_ZS_{c}']=d[P(m,c)].fillna(0)
 # parse FS/CoT from grand file using the authors' parser
-exec(open('benchmark_traffic_roboflow/compute_metrics_425.py').read().split('def load_ground_truth')[0].split('BENCH_DIR')[0])
-src=open('benchmark_traffic_roboflow/compute_metrics_425.py').read()
+exec(open('../benchmark/subset_C/compute_metrics_425.py').read().split('def load_ground_truth')[0].split('BENCH_DIR')[0])
+src=open('../benchmark/subset_C/compute_metrics_425.py').read()
 exec(src[src.index('VEHICLE_CLASSES ='):src.index('def load_ground_truth')])
 exec(src[src.index('def parse_llm_reply'):src.index('def evaluate_model_mode')])
 g=pd.read_csv("GRAND_OVERALL_BENCHMARK_REPLIES.csv")
@@ -78,7 +80,7 @@ for m in ['gpt4o','claude']:
     for mode in ['FS','CoT']:
         R.setdefault('parsefail',{})[f'{m}_{mode}']=int((bc[[f'{m}_{mode}_{c}' for c in C]].sum(1)==0).sum())
 R['n_BC']=len(bc); R['clusters']={k:int(v) for k,v in d.groupby('sub').clu.nunique().items()}
-json.dump(R,open('/sessions/'+__import__('os').environ.get('USER','x')+'/work/R.json' if False else __import__('os').path.expanduser('~/work/R.json'),'w'),default=float,indent=1)
+json.dump(R,open('paper_revision_stats/R.json','w'),default=float,indent=1)
 print("ok")
 
 # valid-only recompute on B+C
@@ -96,4 +98,4 @@ for name,df in [('B',bc[ok&(bc['sub']=='B')]),('C',bc[ok&(bc['sub']=='C')]),('BC
         for mode in ['FS','CoT']:
             dd=frame_err(df,m,mode)-frame_err(df,m,'ZS'); V[name][f'{m}_{mode}_vsZS']=dict(mean=dd.mean(),ci=list(cboot(df.assign(_d=dd),lambda x:x._d.mean(),1000)),p=wilcoxon(dd)[1])
 V['excluded']=int((~ok).sum())
-json.dump(V,open(os.path.expanduser('~/work/V.json'),'w'),default=float,indent=1)
+json.dump(V,open('paper_revision_stats/V.json','w'),default=float,indent=1)
