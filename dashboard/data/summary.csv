@@ -1,0 +1,6 @@
+model_id,model,macro_precision,macro_recall,macro_f1,micro_precision,micro_recall,micro_f1,mae,mae_ci_low,mae_ci_high,bias_per_image,nmae
+qwen3,Qwen2-VL + LoRA v3,0.568,0.485,0.494,0.758,0.878,0.814,0.463,0.426,0.499,+1.46,0.401
+yolo26,YOLO26m (fine-tuned),0.531,0.408,0.448,0.825,0.772,0.798,0.452,0.424,0.480,-0.59,0.392
+qwen2,Qwen2-VL + LoRA v2,0.738,0.430,0.472,0.750,0.849,0.796,0.501,0.464,0.540,+1.22,0.435
+gpt4o,GPT-4o (zero-shot),0.643,0.417,0.487,0.925,0.579,0.712,0.540,0.507,0.577,-3.45,0.468
+claude,Claude (zero-shot),0.590,0.410,0.445,0.920,0.612,0.735,0.509,0.476,0.543,-3.09,0.441

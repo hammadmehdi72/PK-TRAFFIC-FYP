@@ -1,0 +1,9 @@
+model,prompt,class,precision,recall,f1,mae,evaluated_images
+Qwen2-VL-7B+LoRA-v3,zero_shot,car,0.756,0.971,0.85,1.658,427
+Qwen2-VL-7B+LoRA-v3,zero_shot,motorcycle,0.793,0.888,0.838,1.021,427
+Qwen2-VL-7B+LoRA-v3,zero_shot,bus,0.649,0.453,0.533,0.098,427
+Qwen2-VL-7B+LoRA-v3,zero_shot,truck,0.58,0.576,0.578,0.274,427
+Qwen2-VL-7B+LoRA-v3,zero_shot,qingqi,0.0,0.0,0.0,0.075,427
+Qwen2-VL-7B+LoRA-v3,zero_shot,rickshaw,0.741,0.672,0.705,0.438,427
+Qwen2-VL-7B+LoRA-v3,zero_shot,donkey_cart,0.4,0.222,0.286,0.023,427
+Qwen2-VL-7B+LoRA-v3,zero_shot,bicycle,0.625,0.096,0.167,0.117,427

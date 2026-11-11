@@ -1,0 +1,33 @@
+% Study overview (TikZ). Requires \usepackage{tikz} and \usetikzlibrary{positioning,arrows.meta,fit}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!60, rounded corners=2pt, align=center, inner sep=3pt, fill=#1},
+  box/.default=white,
+  arr/.style={-{Stealth[length=4pt]}, thick, black!65},
+  lab/.style={font=\scriptsize\itshape, text=black!70}
+]
+\node[box=blue!6, text width=3.0cm] (data) {\textbf{PK-Traffic-1280}\\1,280 images, 35,879 vehicles\\[2pt]
+  \begin{tabular}{@{}l@{\;}r@{}}A: low-res web & 428\\ B: multi-city video & 427\\ C: dense 4K video & 425\end{tabular}};
+
+\node[box=orange!8, text width=3.4cm, right=0.9cm of data, yshift=1.25cm] (zs)
+  {\textbf{Zero-shot VLMs}\\GPT-4o, Claude Sonnet\\prompts: ZS, FS, CoT\\evaluated on A, B, C};
+\node[box=green!8, text width=3.4cm, right=0.9cm of data, yshift=-1.25cm] (ft)
+  {\textbf{Fine-tuned models}\\\mbox{Qwen2-VL-7B} + QLoRA\\YOLO26m detector\\trained on A\,+\,C\\(694 train / 139 val.)};
+
+\node[box=black!4, text width=2.6cm, right=1.1cm of zs] (parse)
+  {\textbf{Same prompt and parser}\\\texttt{type: count} lines $\rightarrow$ 8 classes};
+\node[box=black!4, text width=2.6cm, right=1.1cm of ft] (boxes)
+  {\textbf{Box counts}\\YOLO boxes per class\\(conf.\ 0.25 from validation)};
+
+\node[box=purple!7, text width=3.0cm, right=0.9cm of $(parse.east)!0.5!(boxes.east)$] (eval)
+  {\textbf{Count-based scoring}\\TP, FP, FN per class per image\\$\rightarrow$ P, R, F1, MAE, bias\\bootstrap 95\% CI, Wilcoxon};
+
+\draw[arr] (data.east) -- ++(0.35,0) |- (zs.west);
+\draw[arr] (data.east) -- ++(0.35,0) |- (ft.west);
+\draw[arr] (zs) -- (parse);
+\draw[arr] (ft.east) -- node[lab, above]{YOLO26} (boxes.west);
+\draw[arr] ([yshift=4pt]ft.north east) -- node[lab, sloped, above, pos=0.5]{Qwen} ([yshift=-2pt]parse.south west);
+\draw[arr] (parse.east) -- ++(0.3,0) |- (eval.west);
+\draw[arr] (boxes.east) -- ++(0.3,0) |- (eval.west);
+\node[lab, below=2pt of eval, text width=3.4cm, align=center] {\mbox{fine-tuned models:} Subset B only\\(held out from training)};
+\end{tikzpicture}

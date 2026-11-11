@@ -1,0 +1,1283 @@
+{
+ "PK_BENCH_KHI_DAY_0002.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0006.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0007.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0017.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0025.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 2\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 4\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0026.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 4\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0028.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 9\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0029.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0031.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0033.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0034.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0037.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0045.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 9\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0047.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0057.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0058.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0059.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0071.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 1\nmotorcycle: 6\nqingqi: 0\nrickshaw: 5\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0072.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 5\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0074.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 5\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 3\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0079.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0081.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0082.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0084.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0088.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0090.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 9\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0095.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 11\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0096.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 12\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0100.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0104.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 3\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0105.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0109.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 2\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0113.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 1\ndonkey_cart: 2\nmotorcycle: 8\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0115.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0118.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 11\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0126.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 2\ncar: 10\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0127.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 12\ndonkey_cart: 0\nmotorcycle: 8\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0128.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0129.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 13\nqingqi: 0\nrickshaw: 10\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0135.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0136.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0137.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0138.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 1\nrickshaw: 9\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0139.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0143.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0151.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 13\nqingqi: 0\nrickshaw: 3\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0160.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0162.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 1\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0164.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0167.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 6\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0175.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 4\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0186.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0195.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0196.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0197.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0198.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0203.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0204.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0205.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 4\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0206.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 12\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 4\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0215.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0\nvan: 1"
+ },
+ "PK_BENCH_KHI_DAY_0220.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 4\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0221.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 2\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0223.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0224.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0226.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0229.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0233.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 0\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0234.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 1\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0235.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 0\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0237.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0239.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 2\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 2\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0240.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0251.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0253.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0256.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 12\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 4\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0261.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0271.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0274.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0275.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0276.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0282.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0284.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0285.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0286.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 5\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0288.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 7\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 1\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0291.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 12\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 2\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0297.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0299.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0300.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0301.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0306.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 5\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0312.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0322.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0326.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0328.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0329.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0330.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0332.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0336.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0345.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0349.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0350.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0351.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0353.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0364.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0368.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0370.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0371.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 1\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0374.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 3\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0380.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0382.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0383.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0385.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0387.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0388.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 3\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0390.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 9\nqingqi: 0\nrickshaw: 2\ntruck: 3"
+ },
+ "PK_BENCH_KHI_DAY_0394.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0398.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 12\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0406.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0413.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 9\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0415.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0421.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0426.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0428.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0430.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0432.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0433.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0449.jpg": {
+  "zero_shot": "bicycle: 1\nbus: 0\ncar: 13\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0453.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 8\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0460.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_KHI_DAY_0465.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0466.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0470.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0471.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 4\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0474.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0477.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0480.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0481.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0498.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0518.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0550.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0559.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0566.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0575.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_KHI_DAY_0592.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0604.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0605.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0617.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0619.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0634.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0644.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0651.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0655.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_KHI_DAY_0666.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 0\ndonkey_cart: 1\nmotorcycle: 8\nqingqi: 0\nrickshaw: 2\ntruck: 1"
+ },
+ "PK_BENCH_LHE_DAY_0122.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 13\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0123.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 16\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_DAY_0124.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 8\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0127.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 11\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0135.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 13\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 4\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0136.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0153.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 9\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0158.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 13\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0160.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0166.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0170.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0174.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 13\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_LHE_DAY_0186.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 8\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0192.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 13\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0205.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 18\ndonkey_cart: 0\nmotorcycle: 13\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0217.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0225.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 13\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_DAY_0232.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 16\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 5\ntruck: 1"
+ },
+ "PK_BENCH_LHE_DAY_0244.jpg": {
+  "zero_shot": "bicycle: 1\nbus: 1\ncar: 8\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0249.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 13\ndonkey_cart: 0\nmotorcycle: 12\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0251.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 1\nmotorcycle: 10\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0257.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0260.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 1\ntruck: 1"
+ },
+ "PK_BENCH_LHE_DAY_0264.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0265.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0271.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0272.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0273.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0277.jpg": {
+  "zero_shot": "bicycle: 1\nbus: 0\ncar: 12\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0282.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 9\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0284.jpg": {
+  "zero_shot": "bicycle: 1\nbus: 1\ncar: 6\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0291.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 13\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0302.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 11\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0307.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 12\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0311.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 16\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0312.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0321.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0324.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0328.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0333.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0338.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 16\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0344.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 18\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0354.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 18\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0363.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 1\ntruck: 1"
+ },
+ "PK_BENCH_LHE_DAY_0366.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 16\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0369.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 16\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 3"
+ },
+ "PK_BENCH_LHE_DAY_0374.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 16\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0375.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 15\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0387.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 13\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0390.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 18\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 1\ntruck: 2"
+ },
+ "PK_BENCH_LHE_DAY_0391.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0393.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 11\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0399.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 13\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0414.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 11\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0417.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 12\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0418.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0421.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 1\ntruck: 1"
+ },
+ "PK_BENCH_LHE_DAY_0423.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 11\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_DAY_0426.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 13\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_DAY_0431.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 3\ntruck: 2"
+ },
+ "PK_BENCH_LHE_DAY_0446.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 12\ndonkey_cart: 0\nmotorcycle: 9\nqingqi: 1\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0449.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 11\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0450.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 11\ndonkey_cart: 0\nmotorcycle: 12\nqingqi: 1\nrickshaw: 4\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0468.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 15\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0471.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 15\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0472.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 18\ndonkey_cart: 0\nmotorcycle: 8\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0473.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 18\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0484.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 13\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0487.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0498.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0499.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_DAY_0501.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0002.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0008.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0011.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0013.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 12\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0015.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0018.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 7\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0021.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 7\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0026.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 8\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0028.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 1\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0030.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0031.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0032.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0039.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0041.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0048.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 6\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0049.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 2\ncar: 4\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0050.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 4\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0051.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 8\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0056.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 1\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0061.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0064.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 9\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_LHE_NIGHT_0068.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 13\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0072.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0080.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0081.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0085.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0086.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0094.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 15\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0098.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 11\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0099.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 12\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0104.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0108.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 1\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0110.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 1\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0112.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 9\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 1\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0122.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0123.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0125.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_LHE_NIGHT_0128.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 12\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 3\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0129.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 2\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0131.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 7\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 2\ntruck: 2"
+ },
+ "PK_BENCH_LHE_NIGHT_0136.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0143.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0146.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0147.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0149.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0150.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 4\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0152.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0153.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0159.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0173.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0174.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0182.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_LHE_NIGHT_0192.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0195.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0200.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0206.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0207.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0209.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0211.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0217.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0218.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0219.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0221.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0227.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0228.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0230.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0233.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0236.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0237.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0238.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0239.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0240.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0242.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0243.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 2\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0247.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 3\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0249.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 3\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0250.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 5\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0253.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0266.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0271.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0275.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 1\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0277.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0279.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0282.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0291.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0293.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0295.jpg": {
+  "zero_shot": "bicycle: 1\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0296.jpg": {
+  "zero_shot": "bicycle: 1\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0297.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0301.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0302.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0306.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0308.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0311.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0312.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0315.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0319.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0320.jpg": {
+  "zero_shot": "bicycle: 1\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 1\ntruck: 1"
+ },
+ "PK_BENCH_LHE_NIGHT_0321.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_LHE_NIGHT_0322.jpg": {
+  "zero_shot": "bicycle: 1\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_RWP_DAY_0004.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0009.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0010.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0037.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0041.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0043.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0046.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0053.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_RWP_DAY_0071.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0075.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 8\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0076.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0078.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 8\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0095.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0103.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 11\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0106.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0107.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0110.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0115.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0119.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 3\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0131.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0134.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0135.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0136.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0138.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0152.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0153.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0159.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0160.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0162.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0166.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0167.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0182.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0209.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0210.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 11\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_RWP_DAY_0216.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0219.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0243.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0245.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0251.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 3\ntruck: 1"
+ },
+ "PK_BENCH_RWP_DAY_0256.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0258.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0268.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_RWP_DAY_0269.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 11\ndonkey_cart: 0\nmotorcycle: 7\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_RWP_DAY_0271.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0272.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 2\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0279.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0284.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 3\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0289.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 15\ndonkey_cart: 0\nmotorcycle: 10\nqingqi: 0\nrickshaw: 5\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0292.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 8\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0307.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0308.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_RWP_DAY_0310.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0316.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 5\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0322.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0324.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0342.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 2\ncar: 5\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0352.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 3\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 1\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0358.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0363.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 6\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0367.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0374.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 11\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_RWP_DAY_0379.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 10\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0406.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_RWP_DAY_0417.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0434.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 9\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_RWP_DAY_0438.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_RWP_DAY_0441.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_RWP_DAY_0449.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0453.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 7\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 1"
+ },
+ "PK_BENCH_RWP_DAY_0469.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0470.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0501.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0518.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0519.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 5\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0536.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 6\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0542.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0551.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0557.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0559.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0565.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0566.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 4\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0567.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0568.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 10\ndonkey_cart: 0\nmotorcycle: 3\nqingqi: 0\nrickshaw: 0\ntruck: 2"
+ },
+ "PK_BENCH_RWP_DAY_0574.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0575.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0577.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0579.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0597.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 1\ncar: 2\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0598.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0620.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0627.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0630.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0637.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0638.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0651.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 2\ndonkey_cart: 0\nmotorcycle: 2\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0661.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 4\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0665.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 8\ndonkey_cart: 0\nmotorcycle: 1\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0673.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 0\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0674.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 3\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ },
+ "PK_BENCH_RWP_DAY_0678.jpg": {
+  "zero_shot": "bicycle: 0\nbus: 0\ncar: 1\ndonkey_cart: 0\nmotorcycle: 0\nqingqi: 0\nrickshaw: 0\ntruck: 0"
+ }
+}

@@ -1,0 +1,167 @@
+{
+"file": "PK_BENCH_KHI_DAY_0113.jpg",
+"w": 1280,
+"h": 720,
+"anns": [
+{
+"cat": "rickshaw",
+"bbox": [
+406,
+382,
+174,
+243
+]
+},
+{
+"cat": "rickshaw",
+"bbox": [
+288,
+437,
+97,
+58
+]
+},
+{
+"cat": "donkey_cart",
+"bbox": [
+845,
+487,
+92,
+76
+]
+},
+{
+"cat": "bus",
+"bbox": [
+1082,
+459,
+86,
+44
+]
+},
+{
+"cat": "truck",
+"bbox": [
+890,
+474,
+31,
+23
+]
+},
+{
+"cat": "motorcycle",
+"bbox": [
+573,
+484,
+50,
+45
+]
+},
+{
+"cat": "motorcycle",
+"bbox": [
+803,
+491,
+17,
+23
+]
+},
+{
+"cat": "motorcycle",
+"bbox": [
+968,
+502,
+26,
+37
+]
+},
+{
+"cat": "motorcycle",
+"bbox": [
+1000,
+502,
+27,
+32
+]
+},
+{
+"cat": "motorcycle",
+"bbox": [
+1018,
+508,
+55,
+57
+]
+},
+{
+"cat": "bicycle",
+"bbox": [
+0,
+483,
+126,
+109
+]
+},
+{
+"cat": "bicycle",
+"bbox": [
+211,
+488,
+135,
+78
+]
+}
+],
+"counts": {
+"gt": {
+"car": 0.0,
+"motorcycle": 5.0,
+"auto_rickshaw": 2.0,
+"bus": 1.0,
+"truck": 1.0,
+"qingqi": 0.0,
+"donkey_cart": 1.0,
+"bicycle": 2.0
+},
+"gpt4o": {
+"car": 0.0,
+"motorcycle": 5.0,
+"auto_rickshaw": 1.0,
+"bus": 1.0,
+"truck": 0.0,
+"qingqi": 1.0,
+"donkey_cart": 2.0,
+"bicycle": 0.0
+},
+"claude": {
+"car": 0.0,
+"motorcycle": 6.0,
+"auto_rickshaw": 1.0,
+"bus": 0.0,
+"truck": 1.0,
+"qingqi": 0.0,
+"donkey_cart": 2.0,
+"bicycle": 0.0
+},
+"qwen3": {
+"car": 1.0,
+"motorcycle": 8.0,
+"auto_rickshaw": 2.0,
+"bus": 1.0,
+"truck": 0.0,
+"qingqi": 0.0,
+"donkey_cart": 2.0,
+"bicycle": 0.0
+},
+"yolo26": {
+"car": 2.0,
+"motorcycle": 4.0,
+"auto_rickshaw": 1.0,
+"bus": 0.0,
+"truck": 2.0,
+"qingqi": 0.0,
+"donkey_cart": 1.0,
+"bicycle": 0.0
+}
+}
+}

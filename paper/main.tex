@@ -1,0 +1,482 @@
+\documentclass[conference,compsoc]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{How Well Do Vision-Language Models Count Vehicles in Pakistani Mixed Traffic? Benchmarking GPT-4o and Claude Sonnet Against Fine-Tuned Open Models}
+
+\author{
+    \IEEEauthorblockN{Hammad Mehdi\IEEEauthorrefmark{1}, Anique Bhatti\IEEEauthorrefmark{1}, Umber Nisar\IEEEauthorrefmark{2}}
+    \IEEEauthorblockA{Department of Computer Science\\
+    Forman Christian College (A Chartered University), Lahore, Pakistan\\
+    Email: \IEEEauthorrefmark{1}\{261039023, 261903413\}@formanite.fccollege.edu.pk, \IEEEauthorrefmark{2}umbernisar@fccollege.edu.pk}
+}
+
+\maketitle
+
+\begin{abstract}
+Vision-language models (VLMs) can name objects in a scene without task-specific training, but it is not known how well they count vehicles in the lane-free, mixed traffic of Pakistani cities, where cars share the road with dense groups of motorcycles, auto-rickshaws, Qingqis, and donkey carts. We introduce PK-Traffic-1280, a benchmark of 1,280 street-level images with 35,879 hand-labelled vehicles in eight classes, split into three subsets: low-resolution urban images (A), multi-city video frames covering day, night, and highway scenes (B), and high-density congestion frames (C). We ask GPT-4o and Claude Sonnet for per-class counts and score them with count-based precision, recall, and mean absolute error (MAE), with cluster-bootstrap confidence intervals. Both models undercount heavily: overall micro recall is 0.374 for GPT-4o and 0.479 for Claude, and in the densest frames GPT-4o recovers only 31\% of vehicles. Claude has lower MAE overall (2.015 vs.\ 2.270; paired difference $-0.26$, 95\% CI $[-0.48, -0.05]$), and the gap comes almost entirely from the congested Subset C ($-0.82$, CI $[-1.36, -0.33]$). GPT-4o is slightly better on the low-resolution Subset A. We find no consistent gap between ``Western'' and local vehicle classes for GPT-4o, while Claude's recall on local classes is 0.08--0.21 lower than on Western classes at every density level. On 814 frames with valid responses to all prompts, few-shot prompting increased MAE for both models. Chain-of-thought (CoT) prompting reduced GPT-4o's error in dense scenes ($-0.62$ MAE) but increased Claude's error in Subset B ($+0.42$), where it turned undercounting into overcounting in a commercial district. Finally, we fine-tune the open-weight Qwen2-VL-7B with LoRA and a YOLO26 detector on 833 labelled images from Subsets A and C and test them on the held-out Subset B. Both have lower counting error than both commercial models (Qwen2-VL: MAE 0.463 vs.\ 0.540 for GPT-4o, paired difference $-0.076$, 95\% CI $[-0.112, -0.041]$) and higher micro F1, while macro F1 is not significantly different. The fine-tuned VLM finds 88\% of vehicles against GPT-4o's 58\%, ties with YOLO26 on MAE, and has higher macro F1 than YOLO26, but neither fine-tuned model learned to recognise Qingqis.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Vision-language models, vehicle counting, GPT-4o, Claude, intelligent transportation systems, Pakistani traffic, chain-of-thought prompting, fine-tuning, LoRA, Qwen2-VL, YOLO, benchmark.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Intelligent Transportation Systems (ITS) rely on automated vehicle counting for signal timing, congestion monitoring, and incident detection \cite{its_survey}. Detectors trained on Western data such as COCO \cite{lin2014microsoft}, KITTI \cite{geiger2012we}, and Cityscapes \cite{cordts2016cityscapes} work well where traffic follows lanes, vehicle types are few and standard, and roadsides are uncluttered.
+
+Pakistani city traffic breaks all three. Lane discipline is weak and motorcycles fill any gap. Cars and trucks share the road with three-wheeled CNG auto-rickshaws, Qingqis (a motorcycle front joined to a passenger carriage), and donkey carts. Vendor stalls, shopfronts, overhead wires, and pedestrians hide many vehicles.
+
+VLMs such as GPT-4o \cite{openai2024gpt4o} and Claude \cite{anthropic2025sonnet45} can describe such scenes with an open vocabulary and no retraining. That makes them attractive in places where labelled data is scarce, and it raises five questions:
+\begin{enumerate}
+    \item How accurately can these models count vehicles, by class, in Pakistani mixed traffic without any task-specific training?
+    \item How does accuracy change as scenes become more crowded?
+    \item Do the models do worse on local vehicle types than on vehicle types common in Western datasets?
+    \item Do few-shot or chain-of-thought prompts help?
+    \item Can a small open-weight model fine-tuned on a few hundred local images do better than the commercial models?
+\end{enumerate}
+
+This paper contributes the following.
+\begin{itemize}
+    \item PK-Traffic-1280, a benchmark of 1,280 labelled images and 35,879 vehicle annotations in eight classes, organised into three subsets that differ in resolution, location, and density (Section~\ref{sec:dataset}).
+    \item A paired zero-shot comparison of GPT-4o and Claude Sonnet on all 1,280 images, with count-based metrics, signed error, and confidence intervals that account for correlated video frames (Section~\ref{sec:results}).
+    \item An analysis by density and class. It shows that undercounting in crowded scenes is the dominant failure for both models, and that a local-versus-Western gap appears for Claude but not for GPT-4o (Section~\ref{sec:classes}).
+    \item A comparison of three prompts on 814 frames. Few-shot prompting does not help, and CoT recovers missed vehicles at the cost of extra false positives (Section~\ref{sec:prompts}).
+    \item A fine-tuning study on a held-out subset. A LoRA-tuned Qwen2-VL-7B and a YOLO26 detector, trained on 833 local images, both have significantly lower counting error than GPT-4o and Claude; the fine-tuned VLM matches the detector on error and beats it on macro F1 (Section~\ref{sec:finetune}).
+\end{itemize}
+
+Fig.~\ref{fig:pipeline} summarises the study design.
+
+\section{Related Work}
+
+\subsection{Traffic detection and counting}
+Traffic monitoring has mostly used supervised detectors such as Faster R-CNN \cite{ren2015faster} and the YOLO family \cite{redmon2016you, bochkovskiy2020yolov4, jocher2023yolo, jocher2024yolo11}. These run in real time, but every class they detect needs its own labelled boxes. Detectors trained on COCO have no classes for auto-rickshaws or Qingqis, so these vehicles are either missed or assigned to the nearest COCO class.
+
+\subsection{Traffic datasets outside the West}
+The Indian Driving Dataset (IDD) \cite{varma2019idd} provides labels for unstructured Indian roads and shows a large drop in accuracy for models trained on Western data. Fine-grained datasets for unconstrained Indian roads, such as FGVD \cite{khoba2022fgvd}, add local vehicle types such as auto-rickshaws. We are not aware of a public benchmark that includes Pakistan-specific classes such as the Qingqi. All of these works train task-specific models; here we test general-purpose VLMs with no training at all.
+
+\subsection{VLMs, counting, and prompting}
+Contrastive and instruction-tuned VLMs \cite{radford2021learning, liu2023visual, wang2024qwen2vl, li2024llavaov} recognise objects from an open vocabulary, but counting remains a known weakness. CLIP-style models struggle to count beyond small numbers \cite{paiss2023teaching}, and dedicated open-vocabulary counters have been proposed \cite{amini2024countgd}. Chain-of-thought prompting \cite{wei2022chain} and few-shot in-context examples \cite{brown2020language} improve many language tasks. We test whether they also help with dense visual counting. Parameter-efficient fine-tuning with low-rank adapters (LoRA) \cite{hu2022lora}, combined with 4-bit quantisation (QLoRA) \cite{dettmers2023qlora}, makes it possible to adapt a 7B-parameter VLM on a single consumer GPU; we use it to adapt Qwen2-VL to local traffic.
+
+\section{The PK-Traffic-1280 Benchmark}
+\label{sec:dataset}
+
+\subsection{Subsets}
+We collected 1,313 images and removed 33 that contain no labelled vehicle (32 from Subset A, 1 from Subset B), leaving 1,280 images. As a result, our precision figures say nothing about false alarms on empty roads.
+
+\begin{enumerate}
+    \item \textbf{Subset A: low-resolution urban images} (428 images, 11,777 vehicles). These are still images of city traffic, and most are small: median size is $300\times192$ pixels, and 81\% are at most 640 pixels wide. They were collected from publicly available web images of Pakistani street traffic, including news and stock photographs.
+    \item \textbf{Subset B: multi-city video frames} (427 images, 3,941 vehicles). Frames come from five scenarios (median size $1280\times720$): Karachi Saddar commercial area (56), Karachi arterial roads (99), Lahore Gulberg by day (72), Lahore at night (100), and Murree Road, Rawalpindi (100). All were extracted from publicly available street-level driving videos. One Karachi arterial frame had no vehicles and was dropped. Because Subsets A and B come from third-party sources, we release the annotations with links to the original sources and do not redistribute images whose licence does not allow it.
+    \item \textbf{Subset C: high-density congestion} (425 images, 20,161 vehicles). Frames were sampled from 10 video sequences of congested roads (median $3840\times2160$) and hold 47.4 vehicles each on average. Frames from one sequence are highly correlated, so Subset C really contains only 10 independent scenes, and we compute its confidence intervals by resampling whole sequences.
+\end{enumerate}
+
+\subsection{Annotation}
+All vehicles were labelled with bounding boxes by hand in Roboflow using an eight-class scheme (Table~\ref{tab:gt}). Distant vehicles were labelled wherever they were identifiable, which makes some boxes very small. In the source annotations for Subset A, 27\% of boxes are under 15 pixels tall (median 23 pixels), and this goes a long way towards explaining the Subset A results in Section~\ref{sec:results}. We did not measure inter-annotator agreement (Section~\ref{sec:limits}). Since the models return counts, the boxes are used here only to get per-class ground-truth counts. Fig.~\ref{fig:examples}(a,b) shows a labelled frame from Subset C and one from Subset B.
+
+\begin{table}[t]
+\caption{Ground-truth vehicle counts by class and subset.}
+\label{tab:gt}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Class} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{Total} & \textbf{Share} \\
+\midrule
+Car & 7,192 & 2,063 & 9,466 & 18,721 & 52.2\% \\
+Motorcycle & 1,375 & 1,267 & 7,041 & 9,683 & 27.0\% \\
+Auto-rickshaw$^\dagger$ & 1,857 & 332 & 2,540 & 4,729 & 13.2\% \\
+Truck & 836 & 139 & 578 & 1,553 & 4.3\% \\
+Bus & 395 & 53 & 88 & 536 & 1.5\% \\
+Qingqi$^\dagger$ & 21 & 26 & 349 & 396 & 1.1\% \\
+Bicycle & 74 & 52 & 59 & 185 & 0.5\% \\
+Donkey cart$^\dagger$ & 27 & 9 & 40 & 76 & 0.2\% \\
+\midrule
+\textbf{Total} & 11,777 & 3,941 & 20,161 & 35,879 & 100\% \\
+Images & 428 & 427 & 425 & 1,280 & \\
+Vehicles/image & 27.5 & 9.2 & 47.4 & 28.0 & \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize $^\dagger$Local classes; the rest are common in Western datasets.}
+\end{tabular}
+\end{table}
+
+\section{Method}
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/fig_pipeline.tex}}
+\caption{Study design. GPT-4o and Claude are queried zero-shot on all three subsets. Qwen2-VL-7B and YOLO26 are fine-tuned on Subsets A and C and evaluated only on the held-out Subset B. Every model's output is reduced to per-class counts and scored the same way.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Models}
+We queried both models through their commercial APIs. For GPT-4o we used the \texttt{gpt-4o} alias, which points to whichever GPT-4o snapshot OpenAI served at run time. For Subset C, the Claude model was \texttt{claude-sonnet-4-5-20250929}. For Subsets A and B, the scripts requested \texttt{claude-3-5-sonnet-latest}, and the Subset B script automatically fell back to newer Sonnet versions if a request failed. We did not log which version actually answered for these two subsets. The Claude version may therefore differ between subsets, which makes the per-subset comparisons in Table~\ref{tab:paired} more trustworthy than the pooled ``All'' row. We used the default temperature and limited output to 300--500 tokens. For Subset C, images were downscaled to at most $1920\times1080$ and re-encoded as JPEG (quality 85) before upload. For Subsets A and B, images were sent at their original resolution.
+
+\subsection{Prompts}
+Each image was sent with three prompts, given in full in Appendix~\ref{app:prompts}.
+\begin{enumerate}
+    \item \textbf{Zero-shot (ZS)}: list the vehicles in the image by type and count, using a fixed list of categories, one \texttt{type: count} line per type.
+    \item \textbf{Few-shot (FS)}: the same request, preceded by two example answers in the same format. The examples are text only, with no example images.
+    \item \textbf{Chain-of-thought (CoT)}: describe the scene, list each vehicle from left to right, then give per-type counts.
+\end{enumerate}
+The category list in the prompt (\textit{car, motorcycle, auto\_rickshaw, cycle\_rickshaw, bus, truck, qingqi, van, cart}) does not quite match our label classes, so answers are mapped onto the eight classes with a fixed synonym table: \textit{van}$\rightarrow$car, \textit{cycle\_rickshaw}$\rightarrow$auto-rickshaw, and \textit{cart}$\rightarrow$donkey cart. Bicycles are missing from the prompt list and are counted only when a model mentions them anyway. Both mismatches bias the results for the affected classes (Section~\ref{sec:limits}).
+
+Zero-shot was run on all 1,280 images, few-shot and CoT on Subsets B and C only. In Subset B, 38 images got an API error for at least one prompt. We dropped them from every prompt comparison, which leaves 814 images (389 from B and 425 from C) on which all six model--prompt pairs returned a valid answer.
+
+\subsection{Metrics}
+The models return counts without boxes, so we measure counting accuracy. For image $i$ and class $c$, with predicted count $\hat{y}_{i,c}$ and true count $y_{i,c}$:
+\begin{equation}
+\begin{aligned}
+\text{TP}_{i,c} &= \min(\hat{y}_{i,c}, y_{i,c}),\\
+\text{FP}_{i,c} &= \max(0, \hat{y}_{i,c} - y_{i,c}),\\
+\text{FN}_{i,c} &= \max(0, y_{i,c} - \hat{y}_{i,c}).
+\end{aligned}
+\end{equation}
+Summing over images gives per-class precision, recall, and F1. \emph{Macro} scores average the eight per-class values equally. \emph{Micro} scores pool counts over all classes, which lets common classes dominate; we report both. A correct count does not mean the right vehicles were counted, so these numbers are upper bounds on detection precision and recall.
+
+We also report per-frame MAE averaged over classes, $\frac{1}{8}\sum_c |\hat{y}_{i,c} - y_{i,c}|$, averaged over images. For each class we report normalised error, $\sum_i |\hat{y}_{i,c} - y_{i,c}| / \sum_i y_{i,c}$, which can be compared across classes of different frequency. Signed error per image, $\sum_c (\hat{y}_{i,c} - y_{i,c})$, tells us whether a model over- or undercounts.
+
+A model \emph{wins} an image if its total absolute error $\sum_c |\hat{y}_{i,c} - y_{i,c}|$ is lower than the other model's; equal errors are ties. For every MAE and every paired difference we give 95\% confidence intervals from 1,000 bootstrap resamples \cite{efron1994bootstrap}. Images are resampled independently in Subsets A and B, and whole video sequences in Subset C. Paired differences are also tested with the Wilcoxon signed-rank test \cite{wilcoxon1945}. Because that test assumes independent images, we rely on the sequence-level interval for Subset C.
+
+\section{Zero-Shot Results}
+\label{sec:results}
+
+\begin{table*}[t]
+\caption{Zero-shot results (1,280 images). MAE is per image per class, with 95\% bootstrap CI. Bias is mean signed error in vehicles per image; negative means undercounting.}
+\label{tab:zs}
+\centering
+\small
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Subset} & \textbf{Model} & \textbf{Macro F1} & \textbf{Micro F1} & \textbf{Micro P} & \textbf{Micro R} & \textbf{MAE [95\% CI]} & \textbf{Bias} \\
+\midrule
+\multirow{2}{*}{A (428)} & GPT-4o & 0.233 & 0.202 & 0.714 & 0.118 & 3.197 [2.89, 3.51] & $-23.0$ \\
+ & Claude & 0.238 & 0.184 & 0.646 & 0.107 & 3.273 [2.95, 3.59] & $-23.0$ \\
+\midrule
+\multirow{2}{*}{B (427)} & GPT-4o & 0.487 & 0.712 & 0.925 & 0.579 & 0.540 [0.50, 0.58] & $-3.5$ \\
+ & Claude & 0.445 & 0.735 & 0.920 & 0.612 & 0.509 [0.47, 0.54] & $-3.1$ \\
+\midrule
+\multirow{2}{*}{C (425; 10 seq.)} & GPT-4o & 0.613 & 0.651 & 0.993 & 0.484 & 3.077 [2.16, 4.01] & $-24.3$ \\
+ & Claude & 0.601 & 0.779 & 0.928 & 0.671 & 2.261 [1.62, 2.74] & $-13.1$ \\
+\midrule
+\multirow{2}{*}{All (1,280)} & GPT-4o & 0.514 & 0.536 & 0.944 & 0.374 & 2.270 [1.87, 2.67] & $-16.9$ \\
+ & Claude & 0.500 & 0.625 & 0.898 & 0.479 & 2.015 [1.78, 2.23] & $-13.1$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{Paired zero-shot comparison. $\Delta$ is Claude's per-image MAE minus GPT-4o's; negative favours Claude.}
+\label{tab:paired}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Subset} & \textbf{$\Delta$ MAE [95\% CI]} & \textbf{$p$} & \textbf{Claude / GPT / tie} \\
+\midrule
+A & $+0.077$ [$+0.04$, $+0.11$] & $<0.001$ & 112 / 188 / 128 \\
+B & $-0.030$ [$-0.05$, $-0.01$] & 0.015 & 190 / 134 / 103 \\
+C & $-0.816$ [$-1.36$, $-0.33$] & ---$^\ast$ & 321 / 83 / 21 \\
+All & $-0.255$ [$-0.48$, $-0.05$] & $<0.001$ & 623 / 405 / 252 \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize $^\ast$Frames are not independent; the CI resamples the 10 sequences.}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:zs} gives zero-shot results and Table~\ref{tab:paired} the paired comparison.
+
+Both models undercount heavily. Bias is negative for every model on every subset. Micro precision is high (0.65--0.99), so most vehicles the models report are really there, but recall is low: pooled over all images, GPT-4o finds 37\% of labelled vehicles and Claude 48\%.
+
+Subset A is the hardest, even though it is less crowded than Subset C, with recall of only 0.11--0.12. Resolution is the likely reason. Most Subset A images are around $300\times192$ pixels yet carry 27.5 labelled vehicles on average, so many vehicles are only a few pixels across, and the models report just the handful that are clearly visible. Here GPT-4o is slightly but significantly better than Claude.
+
+Claude's lower overall MAE (2.015 vs.\ 2.270) comes from the dense scenes. Table~\ref{tab:paired} shows the gap is small in Subset B and reversed in Subset A. In Subset C it is large: where Claude wins 321 of 425 images and its recall is 0.19 higher. The interval excludes zero even when only the 10 sequences are resampled, though with so few independent scenes the result needs checking on more footage. Excluding ties, Claude wins 60.6\% of all images.
+
+\section{Density and Class Analysis}
+\label{sec:classes}
+
+\begin{table}[t]
+\caption{Zero-shot micro recall by number of labelled vehicles per image, overall and for Western (W) and local (L) classes.}
+\label{tab:density}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrcccccc}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{GPT-4o}} & \multicolumn{3}{c}{\textbf{Claude}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\textbf{Vehicles} & \textbf{$n$} & All & W & L & All & W & L \\
+\midrule
+1--10 & 435 & 0.548 & 0.558 & 0.460 & 0.573 & 0.592 & 0.414 \\
+11--25 & 296 & 0.453 & 0.449 & 0.483 & 0.466 & 0.476 & 0.396 \\
+26--45 & 269 & 0.409 & 0.405 & 0.431 & 0.483 & 0.508 & 0.362 \\
+46+ & 280 & 0.312 & 0.312 & 0.311 & 0.468 & 0.498 & 0.284 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Zero-shot per-class results on all 1,280 images. nErr is total absolute error divided by the number of true vehicles.}
+\label{tab:class}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrcccccc}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{GPT-4o}} & \multicolumn{3}{c}{\textbf{Claude}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\textbf{Class} & \textbf{GT} & F1 & R & nErr & F1 & R & nErr \\
+\midrule
+Car & 18,721 & 0.464 & 0.304 & 0.70 & 0.598 & 0.438 & 0.59 \\
+Motorcycle & 9,683 & 0.680 & 0.523 & 0.49 & 0.777 & 0.668 & 0.38 \\
+Auto-rickshaw & 4,729 & 0.514 & 0.351 & 0.66 & 0.475 & 0.324 & 0.72 \\
+Truck & 1,553 & 0.466 & 0.314 & 0.72 & 0.498 & 0.367 & 0.74 \\
+Bus & 536 & 0.489 & 0.369 & 0.77 & 0.397 & 0.368 & 1.12 \\
+Qingqi & 396 & 0.764 & 0.657 & 0.41 & 0.481 & 0.333 & 0.72 \\
+Bicycle & 185 & 0.157 & 0.227 & 2.43 & 0.186 & 0.254 & 2.23 \\
+Donkey cart & 76 & 0.582 & 0.513 & 0.74 & 0.589 & 0.566 & 0.79 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_density_recall}
+\caption{Zero-shot micro recall by number of labelled vehicles per image (data from Table~\ref{tab:density}).}
+\label{fig:density}
+\end{figure}
+
+Recall falls as scenes get more crowded, and much faster for GPT-4o (Fig.~\ref{fig:density}). In Table~\ref{tab:density}, GPT-4o's recall drops from 0.548 in images with at most 10 vehicles to 0.312 in images with more than 45. Claude's stays between 0.47 and 0.57. Density is partly tied up with subset, because most images with more than 25 vehicles come from Subsets A and C, so the trend should be read alongside Table~\ref{tab:zs}.
+
+Whether a class is local matters for Claude, not for GPT-4o. GPT-4o's recall on local classes stays close to its recall on Western classes at every density level. Claude's recall on local classes is 0.08 to 0.21 lower than on Western classes in every density band. For both models, cars are the biggest source of error (Table~\ref{tab:class}); GPT-4o finds only 30\% of them and Claude 44\%. Part of this may come from the prompt taxonomy (Section~\ref{sec:limits}).
+
+Among individual classes, GPT-4o is much better on Qingqis (F1 0.764 vs.\ 0.481, recall 0.657 vs.\ 0.333). while Claude does better on cars and motorcycles. Both models overcount bicycles (normalised error above 2), partly because \textit{bicycle} is not in the prompt's category list. Qingqis, bicycles and donkey carts each have fewer than 400 instances, so their scores are less reliable than those of the common classes. Claude's low Qingqi score is mostly a matter of missed vehicles. It undercounted Qingqis in 177 of the 223 images that contain them. If it were splitting each Qingqi into a motorcycle and an auto-rickshaw, we would expect both of those classes to be overcounted in the same images, yet that happened in only 10 of the 177. Splitting is at most a minor cause.
+
+\section{Prompting Strategies}
+\label{sec:prompts}
+
+\begin{table*}[t]
+\caption{MAE by prompt on 814 images with valid responses to all prompts (B: 389, C: 425). $\Delta$ is change from zero-shot for the same model, with 95\% CI.}
+\label{tab:prompts}
+\centering
+\small
+
+\begin{tabular}{llccc}
+\toprule
+\textbf{Subset} & \textbf{Model} & \textbf{ZS} & \textbf{FS ($\Delta$)} & \textbf{CoT ($\Delta$)} \\
+\midrule
+\multirow{2}{*}{B} & GPT-4o & 0.539 & 0.551 ($+0.01$ [$-0.01$, $0.03$]) & 0.642 ($+0.10$ [$0.07$, $0.14$]) \\
+ & Claude & 0.527 & 0.535 ($+0.01$ [$-0.01$, $0.03$]) & 0.951 ($+0.42$ [$0.32$, $0.55$]) \\
+\midrule
+\multirow{2}{*}{C} & GPT-4o & 3.077 & 3.376 ($+0.30$ [$0.17$, $0.42$]) & 2.457 ($-0.62$ [$-0.91$, $-0.33$]) \\
+ & Claude & 2.261 & 2.435 ($+0.17$ [$0.08$, $0.26$]) & 2.182 ($-0.08$ [$-0.41$, $0.26$]) \\
+\midrule
+\multirow{2}{*}{B+C} & GPT-4o & 1.864 & 2.026 ($+0.16$) & 1.590 ($-0.27$) \\
+ & Claude & 1.432 & 1.527 ($+0.10$) & 1.594 ($+0.16$) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:prompts} compares the three prompts on the same 814 images.
+
+Few-shot prompting did not help. It made no difference in Subset B and raised the error in Subset C for both models. Our examples are text-only answers with small counts (at most 8 vehicles per type), and they may pull the models towards low counts in crowded scenes. Examples that include images might behave differently.
+
+CoT prompting recovers missed vehicles but adds false positives. Listing vehicles one at a time raises recall in Subset C (GPT-4o 0.484$\rightarrow$0.643, Claude 0.671$\rightarrow$0.762) and lowers precision (GPT-4o 0.993$\rightarrow$0.918, Claude 0.928$\rightarrow$0.854). In dense scenes the result is a large gain for GPT-4o and no significant change for Claude. Subset B has fewer vehicles and more roadside clutter, and there CoT does harm: Claude's precision falls from 0.920 to 0.575. In the Karachi Saddar commercial area (56 images), Claude's mean signed error moves from $-1.5$ vehicles per image with zero-shot to $+6.0$ with CoT, and GPT-4o's from $-1.4$ to $+1.6$. The value of CoT therefore depends on the scene: it helps where the main problem is missed vehicles and hurts where clutter can be mistaken for them.
+
+\section{Fine-Tuning on Local Data}
+\label{sec:finetune}
+We also tested whether a small model trained on a few hundred local images can match the commercial models. We fine-tuned two models on the same labelled images and compared them on Subset B with the zero-shot GPT-4o and Claude results of Section~\ref{sec:results}.
+
+\subsection{Data and leakage control}
+Training used 833 hand-labelled images: 408 low-resolution web images from the Subset A collection and all 425 Subset C frames (Table~\ref{tab:train}). Frames from 7 of the 10 Subset C sequences were used for training and frames from the other 3 for validation, so no validation frame shares a sequence with a training frame. This gives 694 training and 139 validation images. Subset B was not used for training, validation, or any tuning decision, and all fine-tuned results below are on its 427 images (3,941 vehicles). The fine-tuned models therefore cannot be scored on Subsets A or C, and every comparison in this section is on Subset B only.
+
+\begin{table}[t]
+\caption{Fine-tuning data: labelled vehicles (images containing the class) by split. Subset B is held out.}
+\label{tab:train}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Class} & \textbf{Train (694 img.)} & \textbf{Valid (139 img.)} \\
+\midrule
+Car & 13,996 (649) & 2,278 (125) \\
+Motorcycle & 7,100 (539) & 1,161 (100) \\
+Auto-rickshaw & 3,429 (511) & 785 (96) \\
+Truck & 1,174 (429) & 202 (70) \\
+Bus & 373 (163) & 84 (36) \\
+Qingqi & 251 (145) & 116 (50) \\
+Bicycle & 102 (76) & 22 (13) \\
+Donkey cart & 52 (47) & 10 (8) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Models}
+\textbf{Qwen2-VL-7B with LoRA.} We fine-tuned the open-weight Qwen2-VL-7B-Instruct \cite{wang2024qwen2vl} with 4-bit QLoRA \cite{dettmers2023qlora, hu2022lora} using Unsloth \cite{unsloth} on a single NVIDIA T4 GPU. Each training example pairs an image with the zero-shot prompt of Appendix~\ref{app:prompts} and a target answer that lists the true count of each of the eight classes, one \texttt{class: count} line per class. Adapters were applied to the attention and MLP layers of both the vision and language parts. Training ran for 2 epochs with learning rate $2\times10^{-4}$ and an effective batch size of 8. We report two runs. Version 2 (v2) used LoRA rank 16 and the data as is. Version 3 (v3) used rank 32 and class-balanced sampling, in which images containing a Qingqi, donkey cart, or bicycle were repeated three times and images containing a bus twice. Because v3 changes both settings at once, the effect of each cannot be separated. At test time the model receives the same zero-shot prompt as GPT-4o and Claude, decodes greedily, and its answer is parsed by the same parser and synonym table.
+
+\textbf{YOLO26.} As a dedicated detector we fine-tuned YOLO26m \cite{jocher2026yolo26}, starting from COCO-pretrained weights, on the same 694/139 split at $640\times640$ input for up to 100 epochs with early stopping (patience 20). Per-class counts are the number of predicted boxes of each class. The confidence threshold was chosen from \{0.10, 0.15, \ldots, 0.50\} by macro F1 on the validation images only, which gave 0.25.
+
+\subsection{Results}
+\begin{table}[t]
+\caption{Subset B (427 held-out images). Zero-shot rows repeat Table~\ref{tab:zs}. MAE is per image per class; bias is mean signed error in vehicles per image. Qwen = Qwen2-VL-7B; FT = fine-tuned.}
+\label{tab:ft}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model} & \textbf{Ma-F1} & \textbf{Mi-F1} & \textbf{Mi-P} & \textbf{Mi-R} & \textbf{MAE} & \textbf{Bias} \\
+\midrule
+GPT-4o (ZS) & 0.487 & 0.712 & \textbf{0.925} & 0.579 & 0.540 & $-3.45$ \\
+Claude (ZS) & 0.445 & 0.735 & 0.920 & 0.612 & 0.509 & $-3.09$ \\
+\midrule
+Qwen v2 (LoRA) & 0.472 & 0.796 & 0.750 & 0.849 & 0.501 & $+1.22$ \\
+Qwen v3 (LoRA) & \textbf{0.494} & \textbf{0.814} & 0.758 & \textbf{0.878} & 0.463 & $+1.46$ \\
+YOLO26m (FT) & 0.448 & 0.798 & 0.825 & 0.772 & \textbf{0.452} & $\mathbf{-0.59}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\caption{Paired comparisons on Subset B. $\Delta$ is the first model minus the second, with 95\% image-level bootstrap CI (1,000 resamples). Negative $\Delta$ MAE favours the first model; positive $\Delta$ F1 favours the first model. $p$ is from the Wilcoxon signed-rank test on per-image MAE. W / L / T counts images where the first model has lower, higher, or equal total absolute error.}
+\label{tab:ftpaired}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Comparison} & \textbf{$\Delta$ MAE [95\% CI]} & \textbf{$p$} & \textbf{W / L / T} & \textbf{$\Delta$ Macro F1 [95\% CI]} & \textbf{$\Delta$ Micro F1 [95\% CI]} \\
+\midrule
+Qwen v3 vs.\ GPT-4o & $-0.076$ [$-0.112$, $-0.041$] & $<0.001$ & 214 / 126 / 87 & $+0.007$ [$-0.046$, $+0.052$] & $+0.102$ [$+0.085$, $+0.119$] \\
+Qwen v3 vs.\ Claude & $-0.046$ [$-0.079$, $-0.010$] & 0.004 & 196 / 143 / 88 & $+0.049$ [$-0.008$, $+0.097$] & $+0.079$ [$+0.063$, $+0.094$] \\
+YOLO26 vs.\ GPT-4o & $-0.088$ [$-0.122$, $-0.054$] & $<0.001$ & 199 / 149 / 79 & $-0.040$ [$-0.095$, $+0.010$] & $+0.085$ [$+0.067$, $+0.104$] \\
+YOLO26 vs.\ Claude & $-0.057$ [$-0.089$, $-0.025$] & 0.007 & 185 / 166 / 76 & $+0.002$ [$-0.048$, $+0.049$] & $+0.063$ [$+0.046$, $+0.079$] \\
+Qwen v3 vs.\ YOLO26 & $+0.011$ [$-0.020$, $+0.042$] & 0.90 & 185 / 155 / 87 & $+0.047$ [$+0.005$, $+0.086$] & $+0.016$ [$+0.004$, $+0.028$] \\
+Qwen v3 vs.\ Qwen v2 & $-0.038$ [$-0.057$, $-0.020$] & $<0.001$ & 140 / 113 / 174 & $+0.023$ [$-0.035$, $+0.075$] & $+0.018$ [$+0.012$, $+0.024$] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{Per-class F1 on Subset B. GT is the number of labelled vehicles.}
+\label{tab:ftclass}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrcccc}
+\toprule
+\textbf{Class} & \textbf{GT} & \textbf{GPT-4o} & \textbf{Claude} & \textbf{Qwen v3} & \textbf{YOLO26} \\
+\midrule
+Car & 2,063 & 0.729 & 0.781 & 0.850 & \textbf{0.864} \\
+Motorcycle & 1,267 & 0.759 & 0.776 & \textbf{0.838} & 0.802 \\
+Auto-rickshaw & 332 & 0.640 & 0.573 & \textbf{0.705} & 0.649 \\
+Truck & 139 & 0.513 & 0.447 & \textbf{0.578} & 0.411 \\
+Bus & 53 & 0.519 & 0.460 & \textbf{0.533} & 0.293 \\
+Qingqi & 26 & \textbf{0.340} & 0.059 & 0.000 & 0.154 \\
+Bicycle & 52 & 0.000 & 0.037 & \textbf{0.167} & 0.135 \\
+Donkey cart & 9 & 0.400 & \textbf{0.429} & 0.286 & 0.273 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_subsetB_results}
+\caption{Results on the 427 held-out Subset B images. (a) MAE with 95\% image-level bootstrap intervals; the dotted line marks GPT-4o. (b) Micro precision against micro recall; dashed curves mark micro F1 of 0.70, 0.75 and 0.80 (left to right). (c) Signed counting error per image (predicted minus true vehicles): boxes show quartiles, whiskers 1.5 times the interquartile range, diamonds the mean; outliers are not drawn.}
+\label{fig:results}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_examples}
+\caption{Examples with hand-labelled boxes, coloured by class as in the table. (a) A Subset C training frame. (b) A held-out Subset B test frame from a publicly available driving video. (c) Per-class counts for (b): ground truth (GT), GPT-4o and Claude zero-shot, Qwen2-VL v3 and YOLO26. Image (b) is not hand-picked: among the 38 Subset B images with at least 12 vehicles of at least four classes, it is the one closest to the median total error of both Qwen v3 and GPT-4o.}
+\label{fig:examples}
+\end{figure*}
+
+Table~\ref{tab:ft} gives the results, Table~\ref{tab:ftpaired} the paired tests, and Fig.~\ref{fig:results} shows the same comparison with its uncertainty. Both fine-tuned models have lower counting error than both commercial models. Qwen v3 reduces MAE by 0.076 relative to GPT-4o and by 0.046 relative to Claude, and YOLO26 by 0.088 and 0.057. The four intervals exclude zero, and the Wilcoxon $p$-values are at most 0.007, below a Bonferroni threshold of $0.05/6 \approx 0.008$ for the six comparisons in Table~\ref{tab:ftpaired}. Micro F1 rises by 0.06--0.10 in every case. Macro F1, which weights the rare classes equally, does not differ significantly between the fine-tuned and commercial models.
+
+The models make different kinds of error (Fig.~\ref{fig:results}c). GPT-4o and Claude undercount by about three vehicles per image. Qwen v3 overcounts by about 1.5, finding 88\% of all vehicles (GPT-4o: 58\%) at lower precision (0.758 vs.\ 0.925). YOLO26 is the closest to unbiased ($-0.59$). Fig.~\ref{fig:examples}(c) shows the pattern on one image: the zero-shot models and YOLO26 each report 10 vehicles where 12 are labelled, while Qwen v3 reports 14.
+
+Qwen v3 and YOLO26 are tied on MAE ($p=0.90$). Qwen v3 has higher macro F1 ($+0.047$, CI $[+0.005, +0.086]$) and recall, and YOLO26 higher precision. Per class (Table~\ref{tab:ftclass}), YOLO26 is best on cars, while Qwen v3 is better on motorcycles, auto-rickshaws, trucks, and buses. Compared with v2, v3 lowers MAE by 0.038 ($p<0.001$) and raises micro F1 by 0.018; its macro F1 gain is not significant.
+
+\subsection{The Qingqi failure}
+Neither fine-tuned model learned Qingqis well. Qwen v3 found none of the 26 Qingqis in Subset B: it predicted a Qingqi in only 4 images (6 in total), all wrong, even with class-balanced sampling. YOLO26 found 3 of the 26. Qingqis appear in 145 training images, but 137 of them come from the seven Subset C training sequences and only 8 from the web images. Nearly all Qingqi examples therefore come from a few congested scenes, which look different from the street-level driving videos of Subset B. In the 26 Subset B images that contain a Qingqi, Qwen v3 overcounts auto-rickshaws in 12 and motorcycles in 12, which suggests that some Qingqis are counted as one of these two classes. With only 26 Qingqis, 9 donkey carts, and 52 bicycles in Subset B, the per-class scores for these classes are also noisy.
+
+\section{Discussion: A Two-Stage Traffic System}
+These results point to a division of labour. Section~\ref{sec:finetune} suggests that a modest amount of local labelled data can matter more than model size: a 7B open-weight VLM and a YOLO detector, both trained on 833 images, count more accurately than two large commercial models used zero-shot. Detectors of this kind are designed for real-time video \cite{redmon2016you}, although we did not time ours. A fine-tuned VLM reaches similar error with a higher macro F1, and its text interface could in principle answer other questions about a scene, which we did not test. Rare local vehicles remain hard for every model we tested, and GPT-4o zero-shot was still the best of the five on Qingqis. A practical system could run a YOLO detector on roadside hardware for continuous counting. It would send only selected frames to a VLM, for example when the detector reports a stationary queue or an object it cannot classify, and the VLM would describe the cause for traffic operators. We have not built this system or measured its latency or cost, so whether it is practical is still an open question.
+
+\section{Limitations}
+\label{sec:limits}
+The model versions were not pinned. We used the \texttt{gpt-4o} alias, and the Claude version for Subsets A and B may differ between subsets. The APIs are also non-deterministic, and each prompt was run once at default temperature without measuring run-to-run variation.
+
+We did not double-label any images, so we cannot report inter-annotator agreement. Small and partly hidden vehicles are where annotators would most likely disagree.
+
+The prompt's categories differ from the label classes: \textit{van} is mapped to car and \textit{bicycle} is not offered, which probably lowers the car and bicycle scores. Future runs should list exactly the eight label classes.
+
+Count-based precision and recall cannot tell whether the counted vehicles are the right ones. Asking the models for boxes and scoring them with IoU would give true detection metrics.
+
+Frames are correlated. Subset C has only 10 independent sequences, and Subset B frames also come from videos. Because 33 empty images were removed, false alarms on empty roads were not measured.
+
+The fine-tuning study has its own limits. Each model was trained once, so the confidence intervals reflect variation across test images, not across training runs. The fine-tuned models could be tested only on Subset B, because Subsets A and C were used for training, and Subset B contains few rare vehicles (26 Qingqis, 9 donkey carts), so the per-class scores for these classes are uncertain. Qwen v3 changed the LoRA rank and the sampling at the same time, so their separate effects are unknown. Nearly all Qingqi training examples come from seven congested video sequences. We tested one open-weight VLM; others, such as LLaVA-OneVision \cite{li2024llavaov}, should be added.
+
+\section{Conclusion}
+Without task-specific training, neither GPT-4o nor Claude Sonnet counts vehicles in Pakistani mixed traffic well, mostly because both miss vehicles. On PK-Traffic-1280, recall is below 0.5 overall and about 0.1 on low-resolution images. Claude handles crowded scenes better, and GPT-4o holds up better on low-resolution images and on Qingqis. Claude, but not GPT-4o, is weaker on local vehicle classes. Few-shot text examples did not help. Chain-of-thought prompting helped only where missed vehicles were the main source of error, and hurt in cluttered scenes. A 7B open-weight VLM and a YOLO26 detector, each fine-tuned on 833 local images, have significantly lower counting error than GPT-4o and Claude on held-out multi-city frames. The fine-tuned VLM finds 88\% of vehicles where GPT-4o finds 58\%, but it overcounts slightly and still fails on Qingqis. Next, we plan to collect more varied Qingqi and other rare-vehicle examples, repeat training runs, align the prompt with the label classes, and add more open-weight models.
+
+\appendices
+\section{Prompts}
+\label{app:prompts}
+\small
+\noindent\textbf{Zero-shot.} \texttt{List all vehicles visible in this image. For each vehicle type, state the type and how many you can see. Use only these categories: car, motorcycle, auto\_rickshaw, cycle\_rickshaw, bus, truck, qingqi, van, cart. Format: vehicle\_type: count}
+
+\medskip
+\noindent\textbf{Few-shot.} \texttt{Here are reference examples of Pakistani traffic annotations: Example 1: car: 4 / motorcycle: 6 / auto\_rickshaw: 2 / bus: 1. Example 2: motorcycle: 8 / qingqi: 1 / truck: 1 / cart: 1.} followed by the zero-shot instruction.
+
+\medskip
+\noindent\textbf{Chain-of-thought.} \texttt{Look at this traffic image carefully. Step 1: Describe the overall scene in one sentence. Step 2: Starting from the left, identify each distinct vehicle you see. Step 3: Count each vehicle type. Final answer: list each vehicle type and count. Use only: [same categories]. Format: vehicle\_type: count}
+
+\begin{thebibliography}{99}
+\bibitem{its_survey} J. Zhang, F.-Y. Wang, K. Wang, W.-H. Lin, X. Xu, and C. Chen, ``Data-driven intelligent transportation systems: A survey,'' \textit{IEEE Trans. Intell. Transp. Syst.}, vol. 12, no. 4, pp. 1624--1639, 2011.
+\bibitem{lin2014microsoft} T.-Y. Lin et al., ``Microsoft COCO: Common objects in context,'' in \textit{Proc. ECCV}, 2014, pp. 740--755.
+\bibitem{geiger2012we} A. Geiger, P. Lenz, and R. Urtasun, ``Are we ready for autonomous driving? The KITTI vision benchmark suite,'' in \textit{Proc. IEEE CVPR}, 2012, pp. 3354--3361.
+\bibitem{cordts2016cityscapes} M. Cordts et al., ``The Cityscapes dataset for semantic urban scene understanding,'' in \textit{Proc. IEEE CVPR}, 2016, pp. 3213--3223.
+\bibitem{openai2024gpt4o} OpenAI, ``GPT-4o system card,'' arXiv:2410.21276, 2024.
+\bibitem{anthropic2025sonnet45} Anthropic, ``System card: Claude Sonnet 4.5,'' Anthropic, 2025.
+\bibitem{khoba2022fgvd} P. K. Khoba, C. Parikh, C. V. Jawahar, R. Saluja, and R. K. Sarvadevabhatla, ``A fine-grained vehicle detection (FGVD) dataset for unconstrained roads,'' in \textit{Proc. Indian Conf. Comput. Vis., Graph. Image Process. (ICVGIP)}, 2022.
+\bibitem{ren2015faster} S. Ren, K. He, R. Girshick, and J. Sun, ``Faster R-CNN: Towards real-time object detection with region proposal networks,'' \textit{IEEE Trans. Pattern Anal. Mach. Intell.}, vol. 39, no. 6, pp. 1137--1149, 2017.
+\bibitem{redmon2016you} J. Redmon, S. Divvala, R. Girshick, and A. Farhadi, ``You only look once: Unified, real-time object detection,'' in \textit{Proc. IEEE CVPR}, 2016, pp. 779--788.
+\bibitem{bochkovskiy2020yolov4} A. Bochkovskiy, C.-Y. Wang, and H.-Y. M. Liao, ``YOLOv4: Optimal speed and accuracy of object detection,'' arXiv:2004.10934, 2020.
+\bibitem{jocher2023yolo} G. Jocher, A. Chaurasia, and J. Qiu, ``Ultralytics YOLOv8,'' 2023. [Online]. Available: https://github.com/ultralytics/ultralytics
+\bibitem{jocher2024yolo11} G. Jocher and J. Qiu, ``Ultralytics YOLO11,'' 2024. [Online]. Available: https://github.com/ultralytics/ultralytics
+\bibitem{varma2019idd} G. Varma, A. Subramanian, A. Namboodiri, M. Chandraker, and C. V. Jawahar, ``IDD: A dataset for exploring problems of autonomous navigation in unconstrained environments,'' in \textit{Proc. IEEE WACV}, 2019, pp. 1743--1751.
+\bibitem{radford2021learning} A. Radford et al., ``Learning transferable visual models from natural language supervision,'' in \textit{Proc. ICML}, 2021, pp. 8748--8763.
+\bibitem{liu2023visual} H. Liu, C. Li, Q. Wu, and Y. J. Lee, ``Visual instruction tuning,'' in \textit{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 36, 2023.
+\bibitem{wang2024qwen2vl} P. Wang et al., ``Qwen2-VL: Enhancing vision-language model's perception of the world at any resolution,'' arXiv:2409.12191, 2024.
+\bibitem{li2024llavaov} B. Li et al., ``LLaVA-OneVision: Easy visual task transfer,'' arXiv:2408.03326, 2024.
+\bibitem{paiss2023teaching} R. Paiss, A. Ephrat, O. Tov, S. Zada, I. Mosseri, M. Irani, and T. Dekel, ``Teaching CLIP to count to ten,'' in \textit{Proc. IEEE/CVF ICCV}, 2023.
+\bibitem{amini2024countgd} N. Amini-Naieni, T. Han, and A. Zisserman, ``CountGD: Multi-modal open-world counting,'' in \textit{Adv. Neural Inf. Process. Syst. (NeurIPS)}, 2024.
+\bibitem{wei2022chain} J. Wei et al., ``Chain-of-thought prompting elicits reasoning in large language models,'' in \textit{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 35, pp. 24824--24837, 2022.
+\bibitem{brown2020language} T. Brown et al., ``Language models are few-shot learners,'' in \textit{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 33, pp. 1877--1901, 2020.
+\bibitem{hu2022lora} E. J. Hu et al., ``LoRA: Low-rank adaptation of large language models,'' in \textit{Proc. ICLR}, 2022.
+\bibitem{dettmers2023qlora} T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, ``QLoRA: Efficient finetuning of quantized LLMs,'' in \textit{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol. 36, 2023.
+\bibitem{unsloth} D. Han, M. Han, and Unsloth team, ``Unsloth,'' 2023. [Online]. Available: https://github.com/unslothai/unsloth
+\bibitem{jocher2026yolo26} G. Jocher and J. Qiu, ``Ultralytics YOLO26,'' 2026. [Online]. Available: https://github.com/ultralytics/ultralytics
+\bibitem{efron1994bootstrap} B. Efron and R. J. Tibshirani, \textit{An Introduction to the Bootstrap}. Chapman \& Hall/CRC, 1994.
+\bibitem{wilcoxon1945} F. Wilcoxon, ``Individual comparisons by ranking methods,'' \textit{Biometrics Bulletin}, vol. 1, no. 6, pp. 80--83, 1945.
+\end{thebibliography}
+
+\end{document}
