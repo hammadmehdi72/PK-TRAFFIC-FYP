@@ -2,10 +2,10 @@
 (same TP/FP/FN counting metrics, per-frame MAE, image-level bootstrap, Wilcoxon) and compare with GPT-4o / Claude zero-shot."""
 import os, json, math, sys
 import numpy as np, pandas as pd
-os.chdir(os.path.expanduser('~/mnt/FYP'))
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results'))  # repo layout: data files live in results/
 np.random.seed(0)
 C=['car','motorcycle','auto_rickshaw','bus','truck','qingqi','donkey_cart','bicycle']
-SRC='benchmark_new_500_random/compute_metrics_500.py'
+SRC='../benchmark/subset_B/compute_metrics_500.py'
 ns={}; exec(open(SRC).read().split('def compute_metrics')[0].replace('BENCH_DIR = r"C:\\Users\\mehdi\\Desktop\\FYP\\benchmark_new_500_random"','BENCH_DIR="benchmark_new_500_random"'),ns)
 parse=ns['parse_llm_reply']
 d=pd.read_csv('ALL_CORRECTLY_BENCHMARKED_DATA_REPLIES.csv'); d=d[d.is_annotated==True]

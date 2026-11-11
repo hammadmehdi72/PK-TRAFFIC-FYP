@@ -1,54 +1,324 @@
-# PK-Traffic: Can AI count the vehicles on Pakistani streets?
+<div align="center">
 
-Final Year Project, Department of Computer Science, Forman Christian College (A Chartered University), Lahore.
+# 🚦 PK-Traffic
+### Can AI count the vehicles on Pakistani streets?
 
-**Team:** Hammad Mehdi (261039023), Anique Bhatti (261903413)
-**Advisor:** Umber Nisar
+**Benchmarking GPT-4o and Claude against fine-tuned Qwen2-VL and YOLO26 on Pakistani mixed traffic**
 
-We benchmark general-purpose vision-language models (GPT-4o and Claude, zero-shot) against models fine-tuned on local data (Qwen2-VL-7B with LoRA, and a YOLO26m detector) on counting vehicles in Pakistani mixed traffic. That traffic includes auto-rickshaws, qingqis and donkey carts, which have no class in standard datasets such as COCO.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![YOLO26](https://img.shields.io/badge/YOLO26m-fine--tuned-00C853)
+![Qwen2-VL](https://img.shields.io/badge/Qwen2--VL--7B-LoRA-5A9BFF)
+![Streamlit](https://img.shields.io/badge/App-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Status](https://img.shields.io/badge/Final%20Year%20Project-FCCU%202026-F0B640)
 
-## Dataset: PK-Traffic-1280
-1,280 hand-labelled street images, 35,879 vehicles, 8 classes (car, motorcycle, auto-rickshaw, bus, truck, qingqi, donkey cart, bicycle).
+Final Year Project · Department of Computer Science · Forman Christian College (A Chartered University), Lahore
+**Hammad Mehdi** (261039023) · **Anique Bhatti** (261903413) · Advisor: **Umber Nisar**
 
-| Subset | Images | Vehicles | Content |
-|---|---|---|---|
-| A | 428 | 11,777 | low-resolution urban web images |
-| B | 427 | 3,941 | multi-city video frames (Karachi 155, Lahore 172, Rawalpindi 100; 100 at night). **Held out for testing** |
-| C | 425 | 20,161 | high-density congestion frames from 10 sequences |
+<img src="docs/assets/title.jpg" width="85%" alt="Title frame of the defense video">
 
-Fine-tuning used 833 images from Subsets A and C (694 train / 139 validation). Subset B was never used for training or tuning.
+</div>
 
-## Main results (Subset B, 427 held-out images)
-| Model | Macro F1 | Micro F1 | Recall | Precision | MAE [95% CI] | Bias / image |
-|---|---|---|---|---|---|---|
-| GPT-4o (zero-shot) | 0.487 | 0.712 | 0.579 | 0.925 | 0.540 [0.507, 0.577] | -3.45 |
-| Claude (zero-shot) | 0.445 | 0.735 | 0.612 | 0.920 | 0.509 [0.476, 0.543] | -3.09 |
+---
+
+## ✨ Highlights
+
+| | |
+|---|---|
+| 🗂️ **New benchmark** | **PK-Traffic-1280**: 1,280 hand-labelled street images, **35,879 vehicles**, 8 classes, including auto-rickshaws, qingqis and donkey carts that COCO does not have |
+| 🏆 **Fine-tuning beats frontier models** | On 427 held-out images, YOLO26m has **16% lower counting error** than GPT-4o (MAE 0.452 vs 0.540); fine-tuned Qwen2-VL finds **88%** of vehicles vs GPT-4o's 58% |
+| 📉 **Small local data, big effect** | Both fine-tuned models were trained on only **833 local images** |
+| 🎥 **Working system** | A live detector app with tracking, count-once logic and heat maps, plus an 83-second defense video built entirely from real model output |
+| 🔍 **Honest limits** | Qingqis remain hard for every model (best: 8 of 26); the next model (YOLO26 v2) targets exactly that |
+
+---
+
+## 📑 Contents
+1. [The problem](#-the-problem)
+2. [Dataset: PK-Traffic-1280](#-dataset-pk-traffic-1280)
+3. [Method](#-method)
+4. [Results](#-results)
+5. [Limitations](#-limitations)
+6. [Live detector app](#-live-detector-app)
+7. [The defense video: how we made it](#-the-defense-video-how-we-made-it)
+8. [What comes next](#-what-comes-next)
+9. [Repository layout](#-repository-layout)
+10. [Reproducing the results](#-reproducing-the-results)
+11. [Data, footage and keys](#-data-footage-and-keys)
+
+---
+
+## 🛺 The problem
+
+Traffic counting systems are trained on Western datasets such as COCO, KITTI and Cityscapes, where traffic follows lanes and vehicle types are few. Pakistani roads are lane-free and mixed: cars share the road with dense groups of motorcycles, **auto-rickshaws**, **qingqis** and **donkey carts**. A COCO-trained detector has no class for these vehicles at all.
+
+We asked two questions:
+1. How well do general-purpose vision-language models (GPT-4o, Claude) count vehicles in this traffic **with no training**?
+2. Can a model **fine-tuned on a few hundred local images** do better?
+
+<div align="center"><img src="docs/assets/problem.jpg" width="80%" alt="The three local vehicle classes"></div>
+
+In our test set, **367 of 3,941 vehicles (9.3%)** belong to the three classes COCO lacks: 332 auto-rickshaws, 26 qingqis and 9 donkey carts.
+
+---
+
+## 🗂️ Dataset: PK-Traffic-1280
+
+1,280 images, every vehicle labelled by hand with a bounding box in Roboflow, in 8 classes: car, motorcycle, auto-rickshaw, bus, truck, qingqi, donkey cart, bicycle.
+
+| Subset | Images | Vehicles | What it is | Used for |
+|---|---:|---:|---|---|
+| **A** | 428 | 11,777 | low-resolution urban web images (median 300×192 px) | fine-tuning (408 images) + zero-shot |
+| **B** | 427 | 3,941 | multi-city video frames: Karachi 155, Lahore 172, Rawalpindi 100 (100 at night) | **held-out test only** |
+| **C** | 425 | 20,161 | high-density congestion frames from 10 sequences (≈47 vehicles per frame) | fine-tuning + zero-shot |
+
+> Subset B was never used for training, validation or any tuning decision. Validation frames come from 3 Subset C sequences that are not used for training, so no validation frame shares a sequence with a training frame.
+
+---
+
+## 🧪 Method
+
+```mermaid
+flowchart LR
+    D[("PK-Traffic-1280<br/>1,280 images")] --> AC["Subsets A + C<br/>833 images<br/>694 train / 139 val"]
+    D --> B["Subset B<br/>427 images<br/>held out"]
+    AC --> Q["Qwen2-VL-7B<br/>4-bit QLoRA<br/>v2: r=16 · v3: r=32 + oversampling"]
+    AC --> Y["YOLO26m<br/>COCO-pretrained<br/>640 px · conf 0.25 from val"]
+    B --> Z["GPT-4o · Claude<br/>zero-shot via API"]
+    Q --> E{{"Per-class counts<br/>vs ground truth"}}
+    Y --> E
+    Z --> E
+    B --> E
+    E --> M["Precision · Recall · F1<br/>MAE + 95% bootstrap CI<br/>Wilcoxon paired tests"]
+```
+
+- **Zero-shot:** GPT-4o and Claude Sonnet are asked for per-class counts through their APIs, on all 1,280 images. Few-shot and chain-of-thought prompts were also tested on Subsets B and C.
+- **Qwen2-VL-7B + LoRA:** 4-bit QLoRA with Unsloth on a T4 GPU, 2 epochs, learning rate 2e-4, effective batch 8. v3 raises the LoRA rank to 32 and oversamples rare classes.
+- **YOLO26m:** fine-tuned from COCO weights at 640 px for up to 100 epochs (early stopping, patience 20). The confidence threshold of 0.25 was picked by macro F1 on validation images only.
+- **Scoring:** every model is reduced to per-class counts per image. Matched = min(true, predicted), so a correct count earns credit even without box positions. MAE is the mean absolute counting error per image per class.
+
+<div align="center"><img src="docs/assets/approach.jpg" width="80%" alt="Approach slide"></div>
+
+---
+
+## 📊 Results
+
+### Subset B (427 held-out images, 3,941 vehicles)
+
+| Model | Macro F1 | Micro F1 | Recall | Precision | MAE [95% CI] ↓ | Bias / image |
+|---|---:|---:|---:|---:|---:|---:|
+| GPT-4o (zero-shot) | 0.487 | 0.712 | 0.579 | **0.925** | 0.540 [0.507, 0.577] | −3.45 |
+| Claude (zero-shot) | 0.445 | 0.735 | 0.612 | 0.920 | 0.509 [0.476, 0.543] | −3.09 |
 | Qwen2-VL + LoRA v2 | 0.472 | 0.796 | 0.849 | 0.750 | 0.501 [0.464, 0.540] | +1.22 |
 | **Qwen2-VL + LoRA v3** | **0.494** | **0.814** | **0.878** | 0.758 | 0.463 [0.426, 0.499] | +1.46 |
-| **YOLO26m (fine-tuned)** | 0.448 | 0.798 | 0.772 | 0.825 | **0.452 [0.424, 0.480]** | **-0.59** |
+| **YOLO26m (fine-tuned)** | 0.448 | 0.798 | 0.772 | 0.825 | **0.452 [0.424, 0.480]** | **−0.59** |
 
-MAE is the mean absolute counting error per image per class (lower is better). Qwen v3 and YOLO26 both have lower counting error than GPT-4o and Claude (Wilcoxon p < 0.01). Qwen v3 and YOLO26 are statistically tied on MAE (p = 0.90). Qingqis remain hard for every model: the best is GPT-4o with 8 of 26 counted correctly.
-Full statistics: `results/all_models_subsetB_stats.txt`.
+<div align="center"><img src="docs/assets/results.jpg" width="80%" alt="Counting error chart"></div>
 
-## Repository layout
-| Folder | Contents |
+### Paired tests (same 427 images)
+
+| Comparison | MAE difference [95% CI] | Wilcoxon p | Images won (first / second / tied) |
+|---|---:|---:|---:|
+| Qwen v3 vs GPT-4o | −0.076 [−0.112, −0.041] | < 0.001 | 214 / 126 / 87 |
+| Qwen v3 vs Claude | −0.046 [−0.079, −0.010] | 0.0039 | 196 / 143 / 88 |
+| YOLO26 vs GPT-4o | −0.088 [−0.122, −0.054] | < 0.001 | 199 / 149 / 79 |
+| YOLO26 vs Claude | −0.057 [−0.089, −0.025] | 0.0066 | 185 / 166 / 76 |
+| Qwen v3 vs Qwen v2 | −0.038 [−0.057, −0.020] | < 0.001 | 140 / 113 / 174 |
+| Qwen v3 vs YOLO26 | +0.011 [−0.020, +0.042] | 0.8976 | 185 / 155 / 87 |
+
+### What this means
+- **Fine-tuning wins on counting:** both fine-tuned models have significantly lower counting error than GPT-4o and Claude (p < 0.01).
+- **Different error styles:** the commercial models are careful but miss vehicles (precision 0.92, recall about 0.6, undercounting by 3 or more per image). Fine-tuned Qwen finds most vehicles but overcounts slightly. YOLO26 is the most balanced (bias −0.59).
+- **Qwen v3 and YOLO26 tie** on counting error (p = 0.90); Qwen v3 has the higher macro F1.
+- **Zero-shot on all 1,280 images:** overall micro recall is 0.374 for GPT-4o and 0.479 for Claude, and about 0.1 on the low-resolution Subset A.
+
+### Per-class F1 (Subset B)
+
+| Model | car | motorcycle | auto-rickshaw | bus | truck | qingqi | donkey cart | bicycle |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| GPT-4o | 0.729 | 0.759 | 0.640 | 0.519 | 0.513 | **0.340** | 0.400 | 0.000 |
+| Claude | 0.781 | 0.776 | 0.573 | 0.460 | 0.447 | 0.059 | **0.429** | 0.037 |
+| Qwen v2 | 0.836 | 0.811 | 0.640 | 0.479 | 0.570 | 0.000 | 0.364 | 0.074 |
+| Qwen v3 | 0.850 | **0.838** | **0.705** | **0.533** | **0.578** | 0.000 | 0.286 | **0.167** |
+| YOLO26 | **0.864** | 0.802 | 0.649 | 0.293 | 0.411 | 0.154 | 0.273 | 0.135 |
+
+---
+
+## ⚠️ Limitations
+
+| Vehicles counted correctly | GPT-4o | Claude | Qwen v2 | Qwen v3 | YOLO26 |
+|---|---:|---:|---:|---:|---:|
+| **Qingqi** (of 26) | 8 | 1 | 0 | 0 | 3 |
+| **Donkey cart** (of 9) | 5 | 6 | 2 | 2 | 3 |
+
+- **No model finds even a third of the qingqis.** 137 of the 145 qingqi training images come from just 7 congested Subset C sequences, which look very different from street-level driving video. In the 26 test images that contain a qingqi, Qwen v3 overcounts auto-rickshaws in 12 and motorcycles in 12, which suggests qingqis are being counted as one of those classes.
+- **Few rare vehicles in the test set** (26 qingqis, 9 donkey carts), so their per-class scores are uncertain.
+- **Count-based scoring:** a correct count earns credit even if the boxes are not in the right place.
+- Each model was trained once; frames from the same video are correlated.
+
+<div align="center"><img src="docs/assets/limitations.jpg" width="80%" alt="Limitations slide"></div>
+
+---
+
+## 🖥️ Live detector app
+
+A Streamlit app (`dashboard/`) that runs our fine-tuned YOLO26m on a laptop, for the defense and exhibition.
+
+| Tab | What it does |
 |---|---|
-| `paper/` | IEEE paper v5 (LaTeX for Overleaf, figures, preview PDF) |
-| `results/` | model replies, per-image counts, statistics files |
-| `analysis/` | scripts that compute every number in the paper |
-| `notebooks/` | Colab / Kaggle notebooks: Qwen2-VL LoRA and YOLO26 training and evaluation, video demo |
-| `benchmark/` | zero-shot GPT-4o / Claude / Gemini querying and labelling helpers |
-| `dashboard/` | live detector app (Streamlit): photo and video detection, tracking, counting once, heat maps, benchmark tab |
-| `yolo26_v2/` | pipeline for the next model with more qingqi and donkey cart data (frame extraction, pre-labelling, training) |
-| `dataset/` | labels only: YOLO training labels, Subset B ground truth, Subset C COCO annotations, annotation guide |
-| `models/` | `yolo26_best.pt` and the Qwen LoRA v3 adapter (Git LFS) |
-| `poster/`, `video/`, `docs/` | posters, 83 s defense video, proposal, SRS, advisor update |
+| **Photo** | Upload a photo or use the camera. Draws boxes (red = qingqi, yellow = donkey cart), counts each class, optional heat map. |
+| **Video** | Detection plus **ByteTrack** tracking. Each vehicle is **counted once**: it must be seen in at least 3 frames with average confidence ≥ 0.5, and its class is decided by a confidence-weighted vote. Optional counting line, heat map of where vehicles were, timeline chart, annotated video download. |
+| **Benchmark** | Scoreboard, per-class F1, photo-by-photo errors and paired tests from the saved results. |
 
-## Running the live detector (Windows)
-Install Python 3.10-3.12, then double-click `dashboard/run_dashboard.bat`. The app finds `models/yolo26_best.pt` by itself. See `dashboard/README.md`.
+- **Speed presets** (Fast / Balanced / Accurate) and automatic GPU use with half precision when a GPU is present.
+- **Robustness fix:** on our Windows laptop, Application Control blocked the compiled `lap` library that ByteTrack needs, and tracking crashed. `core.py` now detects this and plugs in a drop-in replacement written in pure NumPy (Hungarian algorithm, about 20 ms for a 200×200 cost matrix), so tracking works on locked-down machines.
 
-## API keys
-The benchmark scripts read keys from environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`). No keys are stored in this repository.
+**Run it (Windows):** install Python 3.10-3.12 and double-click `dashboard/run_dashboard.bat`. The first run creates a virtual environment and installs everything; the app finds `models/yolo26_best.pt` by itself.
 
-## Data and footage note
-Images are not included. Subsets A and B come from public web images and driving videos whose licences do not allow redistribution, so only the annotations are shared. The demo footage in the defense video comes from public YouTube street videos and is used for demonstration only.
+---
+
+## 🎬 The defense video: how we made it
+
+**File:** [`video/PK-Traffic_Defense_Video_v3.mp4`](video/PK-Traffic_Defense_Video_v3.mp4) · 83 s · 1920×1080 · 30 fps · captions and soft music, no voice (so it can play behind a live talk)
+
+<div align="center">
+<img src="docs/assets/demo.gif" width="70%" alt="Detection demo from the defense video"><br>
+<sub>Real output of our fine-tuned YOLO26m with ByteTrack: a dense boulevard, a qingqi recognised correctly (red), a donkey cart recognised (yellow).</sub>
+</div>
+
+### Storyboard
+
+| Time | Section | What is on screen |
+|---|---|---|
+| 0:00 | **Title** | Live Lahore road footage with a slow zoom, FCCU logo, title, team, roll numbers, advisor |
+| 0:06 | **01 · The problem** | Real photos of an auto-rickshaw, a qingqi and a donkey cart; counts rise to 332 / 26 / 9; "No COCO class" tags |
+| 0:14 | **02 · Our approach** | Animated 3-step pipeline (dataset → fine-tuning → held-out test) and the five systems as zero-shot or fine-tuned |
+| 0:22 | **03 · The test set** | 427 images · 3,941 vehicles · 3 cities · 100 night images; animated split by city |
+| 0:28 | **04 · Results** | Counting-error bars grow with live values and 95% intervals, then the two significance call-outs |
+| 0:38 | **05 · Limitations** | Qingqi and donkey cart bars per model, with an honest summary |
+| 0:44 | **06 · Detection demo** | Four real clips with tracking (below) |
+| 1:00 | **07 · Conclusion** | 16% lower counting error · 88% of vehicles found · 833 local images |
+| 1:09 | **08 · Next steps** | YOLO26 v2, stronger evidence, a proposed roadside system |
+| 1:16 | **End card** | FCCU logo, thank you, team, advisor, department, footage credit |
+
+<table>
+<tr>
+<td><img src="docs/assets/demo_dense.jpg" alt="Dense road demo"></td>
+<td><img src="docs/assets/demo_qingqi.jpg" alt="Qingqi demo"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/conclusion.jpg" alt="Conclusion slide"></td>
+<td><img src="docs/assets/nextsteps.jpg" alt="Next steps slide"></td>
+</tr>
+</table>
+
+### Choosing an accurate demo
+
+The first demo cut used the first seconds of three clips, and the model made visible mistakes in them. For the final cut we chose demo moments by measuring the model, not by guessing:
+
+```mermaid
+flowchart LR
+    A["8 street clips<br/>(25 s each)"] --> B["Run YOLO26m<br/>once per second<br/>200 frames"]
+    B --> C["Contact sheets +<br/>per-second class counts"]
+    C --> D["Pick moments where<br/>every box is right"]
+    D --> E["Re-run with ByteTrack<br/>on every frame"]
+    E --> F["Keep a box only after<br/>3 frames, avg conf ≥ 0.5"]
+    F --> G["4 demo segments"]
+```
+
+| Segment | Clip | What it shows |
+|---|---|---|
+| 1 | Ferozepur Road, Lahore | cars, motorcycles and rickshaws tracked frame by frame |
+| 2 | Main Boulevard, Garden Town | over 15 vehicles detected in a single frame |
+| 3 | foggy road | a **qingqi** recognised correctly in red, at 0.8-0.96 confidence |
+| 4 | Lahore market street | a **donkey cart** in yellow at 0.88 confidence, shown in slow motion (0.4×) and only for the second where the box is on screen |
+
+The on-screen panel shows **"vehicles in view now"**. We removed running totals, because tracker ID switches can count one vehicle twice.
+
+### Fact-checking every claim
+
+Every number and name in the video was checked against our own files: the paper (`paper/main.tex`), `results/all_models_subsetB_stats.txt`, `results/subsetB_per_image.csv`, the proposal and SRS, and the clip notes. This changed several lines:
+
+| Before | After | Why |
+|---|---|---|
+| "Every model misses most of them" | "No model finds even a third of the qingqis; our fine-tuned models find at most 3 of 9 donkey carts" | Claude found 6/9 and GPT-4o 5/9 donkey carts |
+| "LIVE DEMO" | "DETECTION DEMO · OUR MODEL" | the clips are recorded output |
+| "beat GPT-4o and Claude" | "count more accurately than GPT-4o and Claude" | the significance tests are on counting error |
+| "photos" | "images" / "frames" | Subset B is video frames |
+| "Supervisor … Assistant Professor" | "Advisor: Umber Nisar" | as written in our proposal and SRS |
+
+### How it was produced
+
+- **Fully programmatic:** every frame is drawn in Python (Pillow + OpenCV) and encoded with ffmpeg (H.264, CRF 17). The builder is in [`video/source/build_video3.py`](video/source/build_video3.py), with a preview mode that renders key frames for checking before the full render.
+- **Design:** a dark navy theme with gold accents, the Inter typeface, the official FCCU logo, numbered section labels, page numbers and a progress bar.
+- **Animation:** word-by-word headings, a slowly drifting grid, counters that count up, growing bars with live values, staggered cards, a gold light sweep on every crossfade, slow zooms on photos, and a framed video panel with a soft shadow.
+- **Sound:** an original soft pad and piano arpeggio (A minor, F, C, G), synthesised in NumPy with a simple reverb, quiet enough to talk over.
+- **Detection footage:** produced on our own laptop with the same `core.py` the live app uses.
+
+### Version history
+
+| Version | Length | What changed |
+|---|---|---|
+| v1 | 57 s | first cut: title, problem, results, 3 demo clips (first seconds of each) |
+| v2 | 63 s | professional redesign, FCCU logo, method diagram, crossfades, then a full fact-check |
+| **v3** | **83 s** | measured demo selection, real vehicle photos, conclusion and next-steps sections, more animation |
+
+---
+
+## 🔭 What comes next
+
+1. **YOLO26 v2 for rare vehicles.** More qingqi and donkey cart street footage is being collected. The pipeline in `yolo26_v2/` extracts frames every 2 s, drops near-duplicates and any frame too similar to the test set, pre-labels with the current model for correction in Roboflow, then retrains and compares v1 and v2 on Subset B.
+2. **Stronger evidence.** Repeat the training runs and test more open-weight vision-language models.
+3. **A practical traffic system (proposed, not built).** YOLO counts traffic continuously on roadside hardware; a VLM is called only for selected frames to explain what is happening to traffic operators.
+
+---
+
+## 📁 Repository layout
+
+```
+PK-Traffic-FYP/
+├── paper/            IEEE paper v5 (Overleaf LaTeX, figures, preview PDF)
+├── results/          model replies, per-image counts, statistics (all_models_subsetB_stats.txt)
+├── analysis/         scripts that recompute every number in the paper
+├── notebooks/        Colab / Kaggle: Qwen2-VL LoRA + YOLO26 training and evaluation, video demo
+├── benchmark/        zero-shot GPT-4o / Claude / Gemini querying, per-subset metrics, labelling helpers
+├── dashboard/        live detector app (Streamlit) + saved benchmark tables
+├── yolo26_v2/        next-model pipeline: frames → pre-labels → training → v1 vs v2 comparison
+├── dataset/          labels only: YOLO train/val labels, Subset B ground truth, Subset C COCO json, annotation guide
+├── models/           yolo26_best.pt, qwen_vehicle_lora_v3.zip   (Git LFS)
+├── video/            defense video v3, fact sheet, source/build_video3.py
+├── poster/           final posters (A1 portrait, roll-up banners)
+└── docs/             proposal, SRS, advisor update, README images (docs/assets)
+```
+
+---
+
+## 🔁 Reproducing the results
+
+```bash
+git lfs install
+git clone https://github.com/hammadmehdi72/PK-TRAFFIC-FYP.git
+cd PK-TRAFFIC-FYP
+pip install numpy pandas scipy
+python analysis/all_models_subsetB_protocol.py   # prints the Subset B table, intervals and paired tests above
+```
+
+- **Training:** open `notebooks/train_eval_qwen_v3_colab.ipynb` or `notebooks/train_eval_yolo26_subsetB_colab.ipynb` on a T4 GPU.
+- **Zero-shot queries:** set `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` or `GEMINI_API_KEY` first, then run the scripts in `benchmark/`.
+- **Trained weights:** `models/yolo26_best.pt` (YOLO26m) and `models/qwen_vehicle_lora_v3.zip` (LoRA adapter for Qwen2-VL-7B).
+
+---
+
+## 🔐 Data, footage and keys
+
+- **Images are not included.** Subsets A and B come from public web images and driving videos whose licences do not allow redistribution, so only the annotations are shared.
+- **Demo footage** in the video and the vehicle photos come from public YouTube street videos and are used for demonstration only.
+- **No API keys are stored in this repository.** All scripts read keys from environment variables.
+
+---
+
+## 🙏 Acknowledgements
+
+Supervised by **Umber Nisar**, Department of Computer Science, Forman Christian College (A Chartered University), Lahore.
+Built with Ultralytics YOLO26, Qwen2-VL, Unsloth, Roboflow, Streamlit, OpenCV, Pillow and ffmpeg.
+
+<div align="center"><sub>© 2026 Hammad Mehdi and Anique Bhatti · PK-Traffic Final Year Project</sub></div>
