@@ -44,7 +44,8 @@ Final Year Project · Department of Computer Science · Forman Christian College
 9. [What comes next](#what-comes-next)
 10. [Repository layout](#repository-layout)
 11. [Reproducing the results](#reproducing-the-results)
-12. [Data, footage and keys](#data-footage-and-keys)
+12. [Frequently asked questions](#frequently-asked-questions)
+13. [Data, footage and keys](#data-footage-and-keys)
 
 ---
 
@@ -315,6 +316,94 @@ python analysis/recompute_stats.py               # zero-shot and prompt-study st
 - **Training:** open `notebooks/train_eval_qwen_v3_colab.ipynb` or `notebooks/train_eval_yolo26_subsetB_colab.ipynb` on a T4 GPU.
 - **Zero-shot queries:** set `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` or `GEMINI_API_KEY`, and `PK_TRAFFIC_ROOT` to your local image folder, then run the scripts in `benchmark/` (see `benchmark/README.md`).
 - **Trained weights:** `models/yolo26_best.pt` (YOLO26m) and `models/qwen_vehicle_lora_v3.zip` (LoRA adapter for Qwen2-VL-7B).
+
+---
+
+## Frequently asked questions
+
+<details>
+<summary><b>What does this project do, in one sentence?</b></summary>
+
+It tests whether general-purpose AI (GPT-4o and Claude) or small models fine-tuned on Pakistani street images count traffic more accurately, using 427 test images that none of the models had seen.
+
+</details>
+
+<details>
+<summary><b>What is a qingqi?</b></summary>
+
+A qingqi (also spelled chingchi) is a small passenger rickshaw pulled by a motorcycle, common in Pakistani cities. Large datasets such as COCO have no class for it, or for auto-rickshaws and donkey carts, which is one reason we built our own dataset.
+
+</details>
+
+<details>
+<summary><b>Which model was the most accurate?</b></summary>
+
+On counting error, our fine-tuned YOLO26 (MAE 0.452) and fine-tuned Qwen2-VL (0.463) are statistically tied (p = 0.90), and both are more accurate than Claude (0.509) and GPT-4o (0.540). See [Results](#results).
+
+</details>
+
+<details>
+<summary><b>Why not just use GPT-4o?</b></summary>
+
+GPT-4o is very precise (92.5% of the vehicles it reports are real), but it finds only 58% of the vehicles in an image and undercounts by about 3.5 vehicles per image. It also needs an internet connection and a paid API call for every image. A fine-tuned YOLO26 runs offline on a laptop.
+
+</details>
+
+<details>
+<summary><b>Should I use YOLO26 or Qwen2-VL?</b></summary>
+
+Use YOLO26 for video and real-time counting: it is fast, gives boxes and has fewer false alarms. Qwen2-VL finds more vehicles (88% recall) and can answer questions in plain language, but it is a 7B model and needs a GPU.
+
+</details>
+
+<details>
+<summary><b>How much data did the fine-tuned models need?</b></summary>
+
+833 labelled images from Subsets A and C (694 for training, 139 for validation). Each model was trained once on a single T4 GPU in Colab or Kaggle.
+
+</details>
+
+<details>
+<summary><b>Where does the model still fail?</b></summary>
+
+Rare classes. Out of 26 qingqis in the test set, the best model (GPT-4o) found 8 and YOLO26 found 3. We had too few varied qingqi examples to train on. See [Limitations](#limitations).
+
+</details>
+
+<details>
+<summary><b>Can I download the images?</b></summary>
+
+No. The images come from public web pictures and street videos whose licences do not allow redistribution, so the repository shares only the annotations (`dataset/`).
+
+</details>
+
+<details>
+<summary><b>Can I run the detector on my own video?</b></summary>
+
+Yes. On Windows, install Python 3.10 to 3.12 and double-click `dashboard/run_dashboard.bat`, then open the Video tab. It runs on a normal laptop CPU and uses a GPU if one is available. See [Live detector app](#live-detector-app).
+
+</details>
+
+<details>
+<summary><b>How can I check your numbers?</b></summary>
+
+Run the two scripts in `analysis/` as shown in [Reproducing the results](#reproducing-the-results). They read the saved model answers in `results/` and print the same tables, intervals and p-values as the paper.
+
+</details>
+
+<details>
+<summary><b>Will it work outside Pakistan?</b></summary>
+
+We have not tested that. The models were trained and tested on Pakistani streets (Karachi, Lahore and Rawalpindi in the test set), so results elsewhere are unknown.
+
+</details>
+
+<details>
+<summary><b>How should I cite this work?</b></summary>
+
+Use the citation in [`CITATION.cff`](CITATION.cff), or GitHub's "Cite this repository" button.
+
+</details>
 
 ---
 
