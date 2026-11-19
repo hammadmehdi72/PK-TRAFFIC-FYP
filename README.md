@@ -25,8 +25,8 @@ Final Year Project · Department of Computer Science · Forman Christian College
 | | |
 |---|---|
 | **New benchmark** | **PK-Traffic-1280**: 1,280 hand-labelled street images, **35,879 vehicles**, 8 classes, including auto-rickshaws, qingqis and donkey carts that COCO does not have |
-| **Fine-tuning beats frontier models** | On 427 held-out images, YOLO26m has **16% lower counting error** than GPT-4o (MAE 0.452 vs 0.540); fine-tuned Qwen2-VL finds **88%** of vehicles vs GPT-4o's 58% |
-| **Small local data, big effect** | Both fine-tuned models were trained on only **833 local images** |
+| **Fine-tuning wins on counting error** | On 427 held-out images, YOLO26m has **16% lower counting error** than GPT-4o (MAE 0.452 vs 0.540); fine-tuned Qwen2-VL finds **88%** of vehicles vs GPT-4o's 58% |
+| **Data-efficient** | Both fine-tuned models needed just **833 local images** and a single T4 GPU |
 | **Working system** | A live detector app with tracking, count-once logic and heat maps, an 83-second defense video built from real model output, a 2-minute cartoon explainer with voice-over, and four poster designs |
 | **Honest limits** | Qingqis remain hard for every model (best: 8 of 26); the next model (YOLO26 v2) targets exactly that |
 
@@ -69,7 +69,7 @@ In our test set, **367 of 3,941 vehicles (9.3%)** belong to the three classes CO
 
 | Subset | Images | Vehicles | What it is | Used for |
 |---|---:|---:|---|---|
-| **A** | 428 | 11,777 | low-resolution urban web images (median 300×192 px) | fine-tuning (408 images) + zero-shot |
+| **A** | 428 | 11,777 | varied urban web images, many of them small (median 300×192 px) | fine-tuning (408 images) + zero-shot |
 | **B** | 427 | 3,941 | multi-city video frames: Karachi 155, Lahore 172, Rawalpindi 100 (100 at night) | **held-out test only** |
 | **C** | 425 | 20,161 | high-density congestion frames from 10 sequences (≈47 vehicles per frame) | fine-tuning + zero-shot |
 
@@ -131,7 +131,7 @@ flowchart LR
 - **Fine-tuning wins on counting:** both fine-tuned models have significantly lower counting error than GPT-4o and Claude (p < 0.01).
 - **Different error styles:** the commercial models are careful but miss vehicles (precision 0.92, recall about 0.6, undercounting by 3 or more per image). Fine-tuned Qwen finds most vehicles but overcounts slightly. YOLO26 is the most balanced (bias −0.59).
 - **Qwen v3 and YOLO26 tie** on counting error (p = 0.90); Qwen v3 has the higher macro F1.
-- **Zero-shot on all 1,280 images:** overall micro recall is 0.374 for GPT-4o and 0.479 for Claude, and about 0.1 on the low-resolution Subset A.
+- **Zero-shot on all 1,280 images:** overall micro recall is 0.374 for GPT-4o and 0.479 for Claude, and about 0.1 on the small web images of Subset A.
 
 ### Per-class F1 (Subset B)
 
@@ -152,10 +152,10 @@ flowchart LR
 | **Qingqi** (of 26) | 8 | 1 | 0 | 0 | 3 |
 | **Donkey cart** (of 9) | 5 | 6 | 2 | 2 | 3 |
 
-- **No model finds even a third of the qingqis.** 137 of the 145 qingqi training images come from just 7 congested Subset C sequences, which look very different from street-level driving video. In the 26 test images that contain a qingqi, Qwen v3 overcounts auto-rickshaws in 12 and motorcycles in 12, which suggests qingqis are being counted as one of those classes.
+- **Qingqis are the hardest class for every model** (best: 8 of 26). 137 of the 145 qingqi training images come from just 7 congested Subset C sequences, which look very different from street-level driving video. In the 26 test images that contain a qingqi, Qwen v3 overcounts auto-rickshaws in 12 and motorcycles in 12, which suggests qingqis are being counted as one of those classes.
 - **Few rare vehicles in the test set** (26 qingqis, 9 donkey carts), so their per-class scores are uncertain.
 - **Count-based scoring:** a correct count earns credit even if the boxes are not in the right place.
-- Each model was trained once; frames from the same video are correlated.
+- Results come from one training run per model (repeat runs are planned), and frames from the same video are similar to each other.
 
 <div align="center"><img src="docs/assets/limitations.jpg" width="80%" alt="Limitations slide"></div>
 
@@ -268,11 +268,11 @@ Every number and name in the video was checked against our own files: the paper 
 
 ## The cartoon explainer and posters
 
-**Explainer:** [`video/PK-Traffic_Explainer_v2.mp4`](video/PK-Traffic_Explainer_v2.mp4) (2 min 20 s, 1080p). The whole project told with cartoon robots for a general audience: the problem, the dataset, the contest between the four models, the results, the qingqi failure and the live app. It has a voice-over, captions that highlight each word as it is spoken, and sound effects. Details are in [`video/README.md`](video/README.md).
+**Explainer:** [`video/PK-Traffic_Explainer_v2.mp4`](video/PK-Traffic_Explainer_v2.mp4) (2 min 20 s, 1080p). The whole project told with cartoon robots for a general audience: the problem, the dataset, the contest between the four models, the results, the qingqi challenge and the live app. It has a voice-over, captions that highlight each word as it is spoken, and sound effects. Details are in [`video/README.md`](video/README.md).
 
 **Posters:** four designs (Sunset, Daylight, Control Room, Cartoon Street), each as a 35 x 78 in standee and as an A1 poster, in [`poster/`](poster/). Every number on them comes from Subset B.
 
-**Viva practice:** [`docs/Viva_QA.md`](docs/Viva_QA.md) lists 25 questions we expect from examiners, with short answers based on our results.
+**Viva practice:** [`docs/Viva_QA.md`](docs/Viva_QA.md) lists 27 questions we expect from examiners, with short answers based on our results.
 
 ## What comes next
 
@@ -324,7 +324,7 @@ python analysis/recompute_stats.py               # zero-shot and prompt-study st
 <details>
 <summary><b>What does this project do, in one sentence?</b></summary>
 
-It tests whether general-purpose AI (GPT-4o and Claude) or small models fine-tuned on Pakistani street images count traffic more accurately, using 427 test images that none of the models had seen.
+It tests whether general-purpose AI (GPT-4o and Claude) or open models fine-tuned on Pakistani street images count traffic more accurately, using 427 test images that none of the models had seen.
 
 </details>
 
@@ -359,21 +359,35 @@ Use YOLO26 for video and real-time counting: it is fast, gives boxes and has few
 <details>
 <summary><b>How much data did the fine-tuned models need?</b></summary>
 
-833 labelled images from Subsets A and C (694 for training, 139 for validation). Each model was trained once on a single T4 GPU in Colab or Kaggle.
+833 labelled images from Subsets A and C (694 for training, 139 for validation). Training ran on a single T4 GPU in Colab or Kaggle.
 
 </details>
 
 <details>
-<summary><b>Where does the model still fail?</b></summary>
+<summary><b>What is still hard for the models?</b></summary>
 
-Rare classes. Out of 26 qingqis in the test set, the best model (GPT-4o) found 8 and YOLO26 found 3. We had too few varied qingqi examples to train on. See [Limitations](#limitations).
+Rare classes, especially the qingqi. Out of 26 qingqis in the test set, GPT-4o found 8 and YOLO26 found 3. Most of our qingqi training examples came from a few congested video sequences, so the next model (YOLO26 v2) will be trained on more varied qingqi footage. See [Limitations](#limitations).
+
+</details>
+
+<details>
+<summary><b>Isn't 1,280 images a small dataset?</b></summary>
+
+The images are dense: they hold 35,879 hand-drawn vehicle boxes, about 28 per image, from three cities, by day and at night, including three classes that large datasets do not have. Our main finding is that 833 labelled images were already enough for two open models to count more accurately than GPT-4o and Claude.
+
+</details>
+
+<details>
+<summary><b>Why are some images small?</b></summary>
+
+Subset A is made of real web images of city streets, many of them small (median 300 x 192 pixels). We kept them because real traffic images are often low quality. They are also revealing: GPT-4o and Claude found only about 1 in 10 vehicles in these images without fine-tuning.
 
 </details>
 
 <details>
 <summary><b>Can I download the images?</b></summary>
 
-No. The images come from public web pictures and street videos whose licences do not allow redistribution, so the repository shares only the annotations (`dataset/`).
+The images are not included because they come from public web pictures and street videos whose licences do not allow redistribution. The repository shares all the annotations instead (`dataset/`).
 
 </details>
 
