@@ -27,7 +27,7 @@ Final Year Project · Department of Computer Science · Forman Christian College
 | **New benchmark** | **PK-Traffic-1280**: 1,280 hand-labelled street images, **35,879 vehicles**, 8 classes, including auto-rickshaws, qingqis and donkey carts that COCO does not have |
 | **Fine-tuning beats frontier models** | On 427 held-out images, YOLO26m has **16% lower counting error** than GPT-4o (MAE 0.452 vs 0.540); fine-tuned Qwen2-VL finds **88%** of vehicles vs GPT-4o's 58% |
 | **Small local data, big effect** | Both fine-tuned models were trained on only **833 local images** |
-| **Working system** | A live detector app with tracking, count-once logic and heat maps, plus an 83-second defense video built entirely from real model output |
+| **Working system** | A live detector app with tracking, count-once logic and heat maps, an 83-second defense video built from real model output, a 2-minute cartoon explainer with voice-over, and four poster designs |
 | **Honest limits** | Qingqis remain hard for every model (best: 8 of 26); the next model (YOLO26 v2) targets exactly that |
 
 ---
@@ -40,10 +40,11 @@ Final Year Project · Department of Computer Science · Forman Christian College
 5. [Limitations](#limitations)
 6. [Live detector app](#live-detector-app)
 7. [The defense video: how we made it](#the-defense-video-how-we-made-it)
-8. [What comes next](#what-comes-next)
-9. [Repository layout](#repository-layout)
-10. [Reproducing the results](#reproducing-the-results)
-11. [Data, footage and keys](#data-footage-and-keys)
+8. [The cartoon explainer and posters](#the-cartoon-explainer-and-posters)
+9. [What comes next](#what-comes-next)
+10. [Repository layout](#repository-layout)
+11. [Reproducing the results](#reproducing-the-results)
+12. [Data, footage and keys](#data-footage-and-keys)
 
 ---
 
@@ -264,6 +265,14 @@ Every number and name in the video was checked against our own files: the paper 
 
 ---
 
+## The cartoon explainer and posters
+
+**Explainer:** [`video/PK-Traffic_Explainer_v2.mp4`](video/PK-Traffic_Explainer_v2.mp4) (2 min 20 s, 1080p). The whole project told with cartoon robots for a general audience: the problem, the dataset, the contest between the four models, the results, the qingqi failure and the live app. It has a voice-over, captions that highlight each word as it is spoken, and sound effects. Details are in [`video/README.md`](video/README.md).
+
+**Posters:** four designs (Sunset, Daylight, Control Room, Cartoon Street), each as a 35 x 78 in standee and as an A1 poster, in [`poster/`](poster/). Every number on them comes from Subset B.
+
+**Viva practice:** [`docs/Viva_QA.md`](docs/Viva_QA.md) lists 25 questions we expect from examiners, with short answers based on our results.
+
 ## What comes next
 
 1. **YOLO26 v2 for rare vehicles.** More qingqi and donkey cart street footage is being collected. The pipeline in `yolo26_v2/` extracts frames every 2 s, drops near-duplicates and any frame too similar to the test set, pre-labels with the current model for correction in Roboflow, then retrains and compares v1 and v2 on Subset B.
@@ -285,9 +294,9 @@ PK-Traffic-FYP/
 ├── yolo26_v2/        next-model pipeline: frames → pre-labels → training → v1 vs v2 comparison
 ├── dataset/          labels only: YOLO train/val labels, Subset B ground truth, Subset C COCO json, annotation guide
 ├── models/           yolo26_best.pt, qwen_vehicle_lora_v3.zip   (Git LFS)
-├── video/            defense video v3 and its source (source/build_video3.py)
-├── poster/           final posters (A1 portrait, roll-up banners)
-└── docs/             proposal, SRS, progress report, README images (docs/assets)
+├── video/            defense video v3, cartoon explainer v2, and the v3 source
+├── poster/           final posters: 4 designs as 35 x 78 in standees and A1
+└── docs/             proposal, SRS, progress report, viva Q&A, README images
 ```
 
 ---

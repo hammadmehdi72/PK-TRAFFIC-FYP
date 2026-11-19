@@ -21,5 +21,13 @@
 - The demo clips are real output of the fine-tuned YOLO26m, produced with `dashboard/core.py`. Demo moments were chosen after running the model once per second on eight street clips. A detection is drawn only after it has been tracked for 3 frames with an average confidence of at least 0.5.
 - Every figure and claim in the video was checked against `paper/main.tex`, `results/all_models_subsetB_stats.txt` and `results/subsetB_per_image.csv`.
 
+## Cartoon explainer (`PK-Traffic_Explainer_v2.mp4`)
+2 min 20 s, 1920x1080, 30 fps. A cartoon version of the whole project with a voice-over, for viewers who have not read the paper. It plays on its own; use the v3 video above when presenting live.
+
+- The narration uses only facts from the paper and `results/all_models_subsetB_stats.txt`. The voice was generated offline with Piper TTS (en_US-ryan-high).
+- Each frame is an SVG scene drawn from the narration timeline and rendered with headless Chromium, then encoded with ffmpeg. The robot host's mouth follows the loudness of the voice, and the captions highlight each word as it is spoken.
+- The dataset scene shows 12 real Subset C frames with their hand-drawn labels. The app scene shows real YOLO26 output.
+- Music and sound effects are synthesised in Python, and the music is lowered whenever the narrator speaks.
+
 ## Credits
 Demo footage and vehicle photos come from public YouTube street videos of Pakistan and are used for demonstration only. The FCCU logo belongs to Forman Christian College (A Chartered University).
