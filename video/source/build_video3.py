@@ -330,7 +330,7 @@ def s_test(t, tg):
     return base
 
 MAE = [("yolo26", 0.452, 0.424, 0.480), ("qwen3", 0.463, 0.426, 0.499), ("qwen2", 0.501, 0.464, 0.540),
-       ("claude", 0.509, 0.476, 0.543), ("gpt4o", 0.540, 0.507, 0.577)]
+       ("claude", 0.509, 0.476, 0.543), ("gpt4o", 0.519, 0.486, 0.556)]
 
 def s_results(t, tg):
     base = bg_at(tg)
@@ -451,8 +451,8 @@ def s_demo(t, tg):
 def s_conclusion(t, tg):
     base = bg_at(tg)
     head(base, (120, 160), "What we found", F("ExtraBold", 64), CREAM, t, 0.2)
-    cards = [(16, "%", "lower counting error", "YOLO26 0.452 vs GPT-4o 0.540. Qwen v3 is 14% lower (0.463).", GREEN),
-             (88, "%", "of vehicles found", "by fine-tuned Qwen v3, against 58% for GPT-4o and 61% for Claude.", (84, 162, 255)),
+    cards = [(13, "%", "lower counting error", "YOLO26 0.452 vs GPT-4o 0.519. Qwen v3 is 11% lower (0.463).", GREEN),
+             (88, "%", "of vehicles found", "by fine-tuned Qwen v3, against 60% for GPT-4o and 61% for Claude.", (84, 162, 255)),
              (833, "", "local images", "were enough to fine-tune both models on Pakistani traffic.", GOLD)]
     cw, gap, y0 = 532, 42, 300
     for i, (n, suf, lab, desc, col) in enumerate(cards):

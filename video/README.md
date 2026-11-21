@@ -31,3 +31,5 @@
 
 ## Credits
 Demo footage and vehicle photos come from public YouTube street videos of Pakistan and are used for demonstration only. The FCCU logo belongs to Forman Christian College (A Chartered University).
+
+**Note on GPT-4o numbers.** The finished video was rendered before the GPT-4o re-run (see `results/gpt4o_rerun/`) and shows the first-run values (GPT-4o MAE 0.540, 16% lower error for YOLO26, 14% for Qwen v3, recall 58%). The numbers in `source/build_video3.py` are already updated (0.519, 13%, 11%, 60%), so a rebuild will show the current values; the mp4 itself has not been rebuilt.

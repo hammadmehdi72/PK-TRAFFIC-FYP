@@ -1,0 +1,3 @@
+List all vehicles visible in this image. For each vehicle type, state the type and how many you can see.
+Use only these categories: car, motorcycle, auto_rickshaw, cycle_rickshaw, bus, truck, qingqi, van, cart.
+Format: vehicle_type: count

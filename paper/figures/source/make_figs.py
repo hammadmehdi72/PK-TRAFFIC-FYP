@@ -20,9 +20,9 @@ plt.rcParams.update({"font.family": "serif", "font.serif": ["STIXGeneral", "Deja
 MODELS = [("gpt4o", "GPT-4o (ZS)", "#5B7BB5"), ("claude", "Claude (ZS)", "#D9694B"),
           ("qwen2", "Qwen v2 (LoRA)", "#E9B949"), ("qwen3", "Qwen v3 (LoRA)", "#C77C02"), ("yolo26", "YOLO26 (FT)", "#1B8A8F")]
 # Subset B, from all_models_subsetB_stats.txt
-MAE = {"gpt4o": (0.540, 0.507, 0.577), "claude": (0.509, 0.476, 0.543), "qwen2": (0.501, 0.464, 0.540),
+MAE = {"gpt4o": (0.519, 0.486, 0.556), "claude": (0.509, 0.476, 0.543), "qwen2": (0.501, 0.464, 0.540),
        "qwen3": (0.463, 0.426, 0.499), "yolo26": (0.452, 0.424, 0.480)}
-PR = {"gpt4o": (0.925, 0.579), "claude": (0.920, 0.612), "qwen2": (0.750, 0.849), "qwen3": (0.758, 0.878), "yolo26": (0.825, 0.772)}
+PR = {"gpt4o": (0.926, 0.598), "claude": (0.920, 0.612), "qwen2": (0.750, 0.849), "qwen3": (0.758, 0.878), "yolo26": (0.825, 0.772)}
 YOLO_CLASSES = ["bicycle", "bus", "car", "donkey_cart", "motorcycle", "qingqi", "rickshaw", "truck"]
 COL = {"car": "#1f9bd1", "motorcycle": "#e6a700", "rickshaw": "#2ca02c", "auto_rickshaw": "#2ca02c", "truck": "#d62728",
        "bus": "#9467bd", "qingqi": "#e377c2", "bicycle": "#8c9d1c", "donkey_cart": "#ff7f0e"}
@@ -42,7 +42,7 @@ b = ax[1]
 for k, lab, c in MODELS:
     p, r = PR[k]
     b.scatter(r, p, s=34, color=c, zorder=3, edgecolor="white", linewidth=0.5)
-    dx, dy, ha = {"gpt4o": (0.014, 0.006, "left"), "claude": (0.014, -0.010, "left"), "qwen2": (0.0, -0.02, "center"),
+    dx, dy, ha = {"gpt4o": (0.014, 0.013, "left"), "claude": (0.014, -0.014, "left"), "qwen2": (0.0, -0.02, "center"),
                   "qwen3": (-0.004, 0.018, "center"), "yolo26": (-0.014, 0.0, "right")}[k]
     b.annotate(lab, (r, p), (r + dx, p + dy), fontsize=6.6, ha=ha, va="center", color=c)
 rr = np.linspace(0.5, 0.95, 50)

@@ -48,19 +48,22 @@ On the validation set only (0.25). It was never tuned on the test set.
 ## Results and statistics
 
 ### 14. What is your main result?
-Both fine-tuned models made fewer counting mistakes than both general models. MAE: YOLO26 0.452, Qwen2-VL 0.463, Claude 0.509, GPT-4o 0.540. YOLO26's error is 16% lower than GPT-4o's, and Qwen2-VL's is 14% lower.
+Both fine-tuned models made fewer counting mistakes than both general models. MAE: YOLO26 0.452, Qwen2-VL 0.463, Claude 0.509, GPT-4o 0.519. YOLO26's error is 13% lower than GPT-4o's, and Qwen2-VL's is 11% lower.
 
 ### 15. Are these differences significant?
-Yes, with paired Wilcoxon tests on the per-image errors. Qwen2-VL vs GPT-4o p < 0.001, vs Claude p = 0.0039. YOLO26 vs GPT-4o p < 0.001, vs Claude p = 0.0066. The 95% bootstrap confidence intervals of the MAE differences do not include zero.
+Yes, with paired Wilcoxon tests on the per-image errors. Qwen2-VL vs GPT-4o p = 0.0007, vs Claude p = 0.0039. YOLO26 vs GPT-4o p = 0.0010, vs Claude p = 0.0066. All four are below the Bonferroni level 0.0083 (0.05 divided by 6 tests). The 95% bootstrap confidence intervals of the MAE differences do not include zero.
 
 ### 16. Which is better, YOLO26 or Qwen2-VL?
 On counting error they are tied (p = 0.90). Qwen2-VL finds more vehicles (recall 88% vs 77%) and scores higher on the 8-class average (macro F1 0.494 vs 0.448). YOLO26 has fewer false alarms (precision 82% vs 76%) and is fast enough to run on video.
 
 ### 17. GPT-4o has the highest precision. Doesn't that mean it is the best?
-GPT-4o's precision is 92.5%, so when it names a vehicle it is usually right. But it finds only 58% of the vehicles and undercounts by about 3.45 vehicles per image. For counting traffic, missing vehicles is the bigger problem.
+GPT-4o's precision is 92.6%, so when it names a vehicle it is usually right. But it finds only 60% of the vehicles and undercounts by about 3.3 vehicles per image. For counting traffic, missing vehicles is the bigger problem.
 
 ### 18. What does the bias number mean?
-Average predicted total minus true total per image. GPT-4o −3.45, Claude −3.09, YOLO26 −0.59, Qwen2-VL +1.46. The general models undercount; Qwen2-VL slightly overcounts.
+Average predicted total minus true total per image. GPT-4o −3.27, Claude −3.09, YOLO26 −0.59, Qwen2-VL +1.46. The general models undercount; Qwen2-VL slightly overcounts.
+
+### 19a. Some GPT-4o answers failed. What did you do about them?
+On the first run, 28 of the 427 Subset B photos got no zero-shot answer from GPT-4o (API error 429, the account was out of credits). They were counted as 0 vehicles, which made GPT-4o look slightly worse. We did not invent numbers. We sent those same 28 photos again with the same prompt, settings and parser (the API answered with the snapshot gpt-4o-2024-08-06; the snapshot of the first run was not recorded). We report both versions: first run MAE 0.540, with the re-run 0.519. The conclusions do not change: every fine-tuned vs zero-shot MAE comparison is still below the Bonferroni level 0.0083. Two things did change and the paper says so: the Subset B gap between Claude and GPT-4o is no longer significant (p = 0.38), and GPT-4o's macro F1 (0.496) is now about equal to Qwen v3 (0.494), so we do not claim a macro F1 winner. All files are in results/gpt4o_rerun/.
 
 ### 19. Your test images come from videos. Doesn't that inflate your confidence?
 Frames from the same video look alike, so the bootstrap intervals may be a little narrower than the true uncertainty. The main differences are large compared with the intervals, but you can say a video-level bootstrap is a good next check.

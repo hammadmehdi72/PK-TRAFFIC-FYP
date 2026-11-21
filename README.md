@@ -25,7 +25,7 @@ Final Year Project · Department of Computer Science · Forman Christian College
 | | |
 |---|---|
 | **New benchmark** | **PK-Traffic-1280**: 1,280 hand-labelled street images, **35,879 vehicles**, 8 classes, including auto-rickshaws, qingqis and donkey carts that COCO does not have |
-| **Fine-tuning wins on counting error** | On 427 held-out images, YOLO26m has **16% lower counting error** than GPT-4o (MAE 0.452 vs 0.540); fine-tuned Qwen2-VL finds **88%** of vehicles vs GPT-4o's 58% |
+| **Fine-tuning wins on counting error** | On 427 held-out images, YOLO26m has **13% lower counting error** than GPT-4o (MAE 0.452 vs 0.519); fine-tuned Qwen2-VL finds **88%** of vehicles vs GPT-4o's 60% |
 | **Data-efficient** | Both fine-tuned models needed just **833 local images** and a single T4 GPU |
 | **Working system** | A live detector app with tracking, count-once logic and heat maps, an 83-second defense video built from real model output, a 2-minute cartoon explainer with voice-over, and four poster designs |
 | **Honest limits** | Qingqis remain hard for every model (best: 8 of 26); the next model (YOLO26 v2) targets exactly that |
@@ -108,10 +108,10 @@ flowchart LR
 
 | Model | Macro F1 | Micro F1 | Recall | Precision | MAE [95% CI] ↓ | Bias / image |
 |---|---:|---:|---:|---:|---:|---:|
-| GPT-4o (zero-shot) | 0.487 | 0.712 | 0.579 | **0.925** | 0.540 [0.507, 0.577] | −3.45 |
+| GPT-4o (zero-shot) | **0.496** | 0.727 | 0.598 | **0.926** | 0.519 [0.486, 0.556] | −3.27 |
 | Claude (zero-shot) | 0.445 | 0.735 | 0.612 | 0.920 | 0.509 [0.476, 0.543] | −3.09 |
 | Qwen2-VL + LoRA v2 | 0.472 | 0.796 | 0.849 | 0.750 | 0.501 [0.464, 0.540] | +1.22 |
-| **Qwen2-VL + LoRA v3** | **0.494** | **0.814** | **0.878** | 0.758 | 0.463 [0.426, 0.499] | +1.46 |
+| **Qwen2-VL + LoRA v3** | 0.494 | **0.814** | **0.878** | 0.758 | 0.463 [0.426, 0.499] | +1.46 |
 | **YOLO26m (fine-tuned)** | 0.448 | 0.798 | 0.772 | 0.825 | **0.452 [0.424, 0.480]** | **−0.59** |
 
 <div align="center"><img src="docs/assets/results.jpg" width="80%" alt="Counting error chart"></div>
@@ -120,27 +120,29 @@ flowchart LR
 
 | Comparison | MAE difference [95% CI] | Wilcoxon p | Images won (first / second / tied) |
 |---|---:|---:|---:|
-| Qwen v3 vs GPT-4o | −0.076 [−0.112, −0.041] | < 0.001 | 214 / 126 / 87 |
+| Qwen v3 vs GPT-4o | −0.056 [−0.089, −0.022] | 0.0007 | 202 / 130 / 95 |
 | Qwen v3 vs Claude | −0.046 [−0.079, −0.010] | 0.0039 | 196 / 143 / 88 |
-| YOLO26 vs GPT-4o | −0.088 [−0.122, −0.054] | < 0.001 | 199 / 149 / 79 |
+| YOLO26 vs GPT-4o | −0.067 [−0.101, −0.034] | 0.0010 | 186 / 154 / 87 |
 | YOLO26 vs Claude | −0.057 [−0.089, −0.025] | 0.0066 | 185 / 166 / 76 |
 | Qwen v3 vs Qwen v2 | −0.038 [−0.057, −0.020] | < 0.001 | 140 / 113 / 174 |
 | Qwen v3 vs YOLO26 | +0.011 [−0.020, +0.042] | 0.8976 | 185 / 155 / 87 |
 
 ### What this means
-- **Fine-tuning wins on counting:** both fine-tuned models have significantly lower counting error than GPT-4o and Claude (p < 0.01).
+- **Fine-tuning wins on counting:** both fine-tuned models have significantly lower counting error than GPT-4o and Claude (p < 0.01, also after Bonferroni correction for 6 tests, level 0.0083).
 - **Different error styles:** the commercial models are careful but miss vehicles (precision 0.92, recall about 0.6, undercounting by 3 or more per image). Fine-tuned Qwen finds most vehicles but overcounts slightly. YOLO26 is the most balanced (bias −0.59).
 - **Qwen v3 and YOLO26 tie** on counting error (p = 0.90); Qwen v3 has the higher macro F1.
-- **Zero-shot on all 1,280 images:** overall micro recall is 0.374 for GPT-4o and 0.479 for Claude, and about 0.1 on the small web images of Subset A.
+- **Macro F1 is close:** GPT-4o 0.496, Qwen v3 0.494, Qwen v2 0.472, YOLO26 0.448, Claude 0.445. Most of these differences are not clear (their 95% intervals include zero), so we do not claim a winner on macro F1; the fine-tuned models win on counting error and recall.
+- **GPT-4o re-run:** 28 of the 427 GPT-4o answers failed on the first run (API error 429, the account was out of credits) and were first counted as 0 vehicles. They were sent again with the same prompt and settings (model `gpt-4o-2024-08-06`). The table above includes the re-run; the first-run numbers (MAE 0.540, macro F1 0.487) and all files are in [`results/gpt4o_rerun/`](results/gpt4o_rerun/).
+- **Zero-shot on all 1,280 images:** overall micro recall is 0.377 for GPT-4o and 0.479 for Claude, and about 0.1 on the small web images of Subset A.
 
 ### Per-class F1 (Subset B)
 
 | Model | car | motorcycle | auto-rickshaw | bus | truck | qingqi | donkey cart | bicycle |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| GPT-4o | 0.729 | 0.759 | 0.640 | 0.519 | 0.513 | **0.340** | 0.400 | 0.000 |
+| GPT-4o | 0.749 | 0.767 | 0.640 | **0.557** | 0.513 | **0.340** | 0.400 | 0.000 |
 | Claude | 0.781 | 0.776 | 0.573 | 0.460 | 0.447 | 0.059 | **0.429** | 0.037 |
 | Qwen v2 | 0.836 | 0.811 | 0.640 | 0.479 | 0.570 | 0.000 | 0.364 | 0.074 |
-| Qwen v3 | 0.850 | **0.838** | **0.705** | **0.533** | **0.578** | 0.000 | 0.286 | **0.167** |
+| Qwen v3 | 0.850 | **0.838** | **0.705** | 0.533 | **0.578** | 0.000 | 0.286 | **0.167** |
 | YOLO26 | **0.864** | 0.802 | 0.649 | 0.293 | 0.411 | 0.154 | 0.273 | 0.135 |
 
 ---
@@ -198,7 +200,7 @@ A Streamlit app (`dashboard/`) that runs our fine-tuned YOLO26m on a laptop, for
 | 0:28 | **04 · Results** | Counting-error bars grow with live values and 95% intervals, then the two significance call-outs |
 | 0:38 | **05 · Limitations** | Qingqi and donkey cart bars per model, with an honest summary |
 | 0:44 | **06 · Detection demo** | Four real clips with tracking (below) |
-| 1:00 | **07 · Conclusion** | 16% lower counting error · 88% of vehicles found · 833 local images |
+| 1:00 | **07 · Conclusion** | 13% lower counting error · 88% of vehicles found · 833 local images |
 | 1:09 | **08 · Next steps** | YOLO26 v2, stronger evidence, a proposed roadside system |
 | 1:16 | **End card** | FCCU logo, thank you, team, advisor, department, footage credit |
 
@@ -338,14 +340,14 @@ A qingqi (also spelled chingchi) is a small passenger rickshaw pulled by a motor
 <details>
 <summary><b>Which model was the most accurate?</b></summary>
 
-On counting error, our fine-tuned YOLO26 (MAE 0.452) and fine-tuned Qwen2-VL (0.463) are statistically tied (p = 0.90), and both are more accurate than Claude (0.509) and GPT-4o (0.540). See [Results](#results).
+On counting error, our fine-tuned YOLO26 (MAE 0.452) and fine-tuned Qwen2-VL (0.463) are statistically tied (p = 0.90), and both are more accurate than Claude (0.509) and GPT-4o (0.519). See [Results](#results).
 
 </details>
 
 <details>
 <summary><b>Why not just use GPT-4o?</b></summary>
 
-GPT-4o is very precise (92.5% of the vehicles it reports are real), but it finds only 58% of the vehicles in an image and undercounts by about 3.5 vehicles per image. It also needs an internet connection and a paid API call for every image. A fine-tuned YOLO26 runs offline on a laptop.
+GPT-4o is very precise (92.5% of the vehicles it reports are real), but it finds only 60% of the vehicles in an image and undercounts by about 3.3 vehicles per image. It also needs an internet connection and a paid API call for every image. A fine-tuned YOLO26 runs offline on a laptop.
 
 </details>
 

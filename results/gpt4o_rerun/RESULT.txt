@@ -1,0 +1,40 @@
+RESULT OF THE RE-RUN (21 Nov 2026)
+
+What: 28 Subset B photos (PK_BENCH_RWP_DAY_xxxx) had no GPT-4o zero-shot answer on the first run
+      (API error 429, account out of credits). They were counted as 0 vehicles.
+How:  retry_28.py sent them again. Same zero-shot prompt, max_tokens 400, no temperature set,
+      photo sent as a JPEG, same reply parser (benchmark_new_500_random/compute_metrics_500.py).
+Who answered: gpt-4o-2024-08-06 (requested "gpt-4o"; the script tries chatgpt-4o-latest first).
+              The exact model used on the first run was not saved.
+Cost: 32,816 input tokens + 203 output tokens, about $0.08.
+
+Files
+  replies_rerun.json   raw replies + model + time + tokens (the evidence)
+  rerun_scored.csv     per photo: true counts, re-run counts, reply
+  rerun_results.json   all three versions of the results (made by score_rerun.py)
+  score_rerun.py       recompute everything:  python score_rerun.py
+  retry_28.py          the script that made the calls
+The original failed replies are NOT deleted or changed. They are still in
+ALL_CORRECTLY_BENCHMARKED_DATA_REPLIES.csv and in the dashboard (tab 4 shows the original run).
+
+GPT-4o zero-shot on Subset B (427 photos)
+                     published   with re-run   without the 28 (399)
+  MAE                  0.540        0.519          0.537
+  MAE 95% interval  0.507-0.577  0.486-0.556     0.501-0.575
+  nMAE                 0.468        0.450          0.449
+  Bias per photo       -3.45        -3.27          -3.37
+  Micro recall         0.579        0.598          0.599
+  Micro precision      0.925        0.926          0.925
+  Micro F1             0.712        0.727          0.727
+  Macro precision      0.643        0.645          0.643
+  Macro recall         0.417        0.427          0.429
+  Macro F1             0.487        0.496          0.497
+
+Paired tests (MAE difference, Wilcoxon p). Bonferroni level = 0.05 / 6 = 0.0083
+                         published        with re-run      without the 28
+  Qwen v3 vs GPT-4o    -0.076  p<0.001   -0.056  p=0.0007   -0.057  p=0.0011
+  YOLO26  vs GPT-4o    -0.088  p<0.001   -0.067  p=0.0010   -0.071  p=0.0010
+  Qwen v3 vs Claude    -0.046  p=0.0039  (unchanged)
+  YOLO26  vs Claude    -0.057  p=0.0066  (unchanged)
+  Qwen v3 vs YOLO26    +0.011  p=0.8976  (unchanged, a tie)
+Every fine-tuned vs zero-shot comparison is still below 0.0083 in all three versions.

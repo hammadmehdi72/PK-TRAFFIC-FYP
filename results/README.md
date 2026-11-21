@@ -16,3 +16,5 @@ Class names: car, motorcycle, auto-rickshaw (`auto_rickshaw` / `rickshaw`), bus,
 | `paper_revision_stats/R.json`, `V.json` | Zero-shot and prompt statistics used in the paper. Produced by `analysis/recompute_stats.py` |
 
 Reproduce: `python analysis/all_models_subsetB_protocol.py` and `python analysis/recompute_stats.py` (both reproduce these files exactly).
+
+**GPT-4o re-run (21 Nov 2026).** The 28 Subset B photos whose first GPT-4o zero-shot call failed (API error 429) were sent again. `all_models_subsetB_stats.txt`, `subsetB_per_image.csv` and `paper_revision_stats/` now include the re-run answers. The raw reply CSVs here are unchanged (they still hold the failed rows). First-run numbers, scripts and evidence: `gpt4o_rerun/`.

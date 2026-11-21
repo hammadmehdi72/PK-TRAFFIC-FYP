@@ -1,0 +1,226 @@
+{
+  "PK_BENCH_RWP_DAY_0417.jpg": {
+    "reply": "motorcycle: 2  \ncar: 1  \nvan: 1  ",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 16,
+    "time_utc": "2026-11-21T10:03:46+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0434.jpg": {
+    "reply": "car: 6\nbus: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 9,
+    "time_utc": "2026-11-21T10:03:55+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0449.jpg": {
+    "reply": "motorcycle: 2  \ncar: 1  \nvan: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 15,
+    "time_utc": "2026-11-21T10:03:57+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0453.jpg": {
+    "reply": "car: 2\nmotorcycle: 1\nvan: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 15,
+    "time_utc": "2026-11-21T10:03:59+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0470.jpg": {
+    "reply": "car: 2",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:01+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0501.jpg": {
+    "reply": "car: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:03+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0518.jpg": {
+    "reply": "motorcycle: 2\ncar: 3\nvan: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 15,
+    "time_utc": "2026-11-21T10:04:05+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0519.jpg": {
+    "reply": "car: 5",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:06+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0536.jpg": {
+    "reply": "car: 2",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:08+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0542.jpg": {
+    "reply": "car: 2",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:10+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0559.jpg": {
+    "reply": "car: 2  \nmotorcycle: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 10,
+    "time_utc": "2026-11-21T10:04:12+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0565.jpg": {
+    "reply": "car: 1\nmotorcycle: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 10,
+    "time_utc": "2026-11-21T10:04:14+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0566.jpg": {
+    "reply": "car: 4  \nmotorcycle: 2",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 10,
+    "time_utc": "2026-11-21T10:04:16+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0577.jpg": {
+    "reply": "car: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:18+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0579.jpg": {
+    "reply": "car: 2",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:19+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0597.jpg": {
+    "reply": "car: 1\nbus: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 9,
+    "time_utc": "2026-11-21T10:04:21+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0598.jpg": {
+    "reply": "car: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:23+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0620.jpg": {
+    "reply": "motorcycle: 1\ncar: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 10,
+    "time_utc": "2026-11-21T10:04:25+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0627.jpg": {
+    "reply": "car: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:27+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0630.jpg": {
+    "reply": "car: 2",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:29+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0637.jpg": {
+    "reply": "car: 2",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:30+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0638.jpg": {
+    "reply": "car: 2",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:32+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0651.jpg": {
+    "reply": "motorcycle: 2",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 5,
+    "time_utc": "2026-11-21T10:04:34+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0661.jpg": {
+    "reply": "car: 2",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:36+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0665.jpg": {
+    "reply": "car: 6\nmotorcycle: 1\nvan: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 15,
+    "time_utc": "2026-11-21T10:04:38+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0673.jpg": {
+    "reply": "car: 2",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:39+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0674.jpg": {
+    "reply": "car: 2",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:41+00:00"
+  },
+  "PK_BENCH_RWP_DAY_0678.jpg": {
+    "reply": "car: 1",
+    "model_requested": "gpt-4o",
+    "model_returned": "gpt-4o-2024-08-06",
+    "prompt_tokens": 1172,
+    "completion_tokens": 4,
+    "time_utc": "2026-11-21T10:04:43+00:00"
+  }
+}
