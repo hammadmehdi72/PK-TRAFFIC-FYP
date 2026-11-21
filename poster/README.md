@@ -13,4 +13,4 @@ The standees tell the full story (problem, dataset, contest, results, limits, li
 
 Print at 100% (actual size). The PDFs have no bleed; for a print shop, ask for the background to be extended by 3 mm or accept a thin white edge. The QR code opens this repository, so it must be public before the posters are shown.
 
-**Note on GPT-4o numbers.** The finished PDFs were made before the GPT-4o re-run (see `results/gpt4o_rerun/`). They show the first-run GPT-4o values (MAE 0.540, macro F1 0.487, recall 58%, bias -3.45, YOLO26 16% lower error). The current values are MAE 0.519, macro F1 0.496, recall 60%, bias -3.27, YOLO26 13% lower error. The poster design sources were not kept, so the PDFs have not been rebuilt.
+**GPT-4o numbers.** The posters show the numbers after the GPT-4o re-run (see `results/gpt4o_rerun/`): MAE 0.519, recall 60%, precision 93%, bias -3.27, YOLO26 13% lower error. They were updated in the finished PDFs directly (the original design sources were not kept), so the old digits were covered and redrawn on top.
