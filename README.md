@@ -270,7 +270,7 @@ Every number and name in the video was checked against our own files: the paper 
 
 ## The cartoon explainer and posters
 
-**Explainer:** [`video/PK-Traffic_Explainer_v2.mp4`](video/PK-Traffic_Explainer_v2.mp4) (2 min 20 s, 1080p). The whole project told with cartoon robots for a general audience: the problem, the dataset, the contest between the four models, the results, the qingqi challenge and the live app. It has a voice-over, captions that highlight each word as it is spoken, and sound effects. Details are in [`video/README.md`](video/README.md).
+**Explainer:** [`video/PK-Traffic_Explainer_v3.mp4`](video/PK-Traffic_Explainer_v3.mp4) (2 min 20 s, 1080p). The whole project told with cartoon robots for a general audience: the problem, the dataset, the contest between the four models, the results, the qingqi challenge and the live app. It has a voice-over, captions that highlight each word as it is spoken, and sound effects. Details are in [`video/README.md`](video/README.md).
 
 **Posters:** four designs (Sunset, Daylight, Control Room, Cartoon Street), each as a 35 x 78 in standee and as an A1 poster, in [`poster/`](poster/). Every number on them comes from Subset B.
 

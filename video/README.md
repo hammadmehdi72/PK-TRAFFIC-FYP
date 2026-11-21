@@ -21,7 +21,7 @@
 - The demo clips are real output of the fine-tuned YOLO26m, produced with `dashboard/core.py`. Demo moments were chosen after running the model once per second on eight street clips. A detection is drawn only after it has been tracked for 3 frames with an average confidence of at least 0.5.
 - Every figure and claim in the video was checked against `paper/main.tex`, `results/all_models_subsetB_stats.txt` and `results/subsetB_per_image.csv`.
 
-## Cartoon explainer (`PK-Traffic_Explainer_v2.mp4`)
+## Cartoon explainer (`PK-Traffic_Explainer_v3.mp4`)
 2 min 20 s, 1920x1080, 30 fps. A cartoon version of the whole project with a voice-over, for viewers who have not read the paper. It plays on its own; use the v3 video above when presenting live.
 
 - The narration uses only facts from the paper and `results/all_models_subsetB_stats.txt`. The voice was generated offline with Piper TTS (en_US-ryan-high).
@@ -32,4 +32,6 @@
 ## Credits
 Demo footage and vehicle photos come from public YouTube street videos of Pakistan and are used for demonstration only. The FCCU logo belongs to Forman Christian College (A Chartered University).
 
-**Note on GPT-4o numbers.** The finished video was rendered before the GPT-4o re-run (see `results/gpt4o_rerun/`) and shows the first-run values (GPT-4o MAE 0.540, 16% lower error for YOLO26, 14% for Qwen v3, recall 58%). The numbers in `source/build_video3.py` are already updated (0.519, 13%, 11%, 60%), so a rebuild will show the current values; the mp4 itself has not been rebuilt.
+**Note on GPT-4o numbers.** The cartoon explainer (`PK-Traffic_Explainer_v3.mp4`) shows the numbers after the GPT-4o re-run (see `results/gpt4o_rerun/`): 13% fewer counting mistakes for YOLO26, GPT-4o MAE 0.519, GPT-4o found 60% of vehicles, 93% of its answers right. Its scene builder was not kept, so v3 was made from v2 by editing only the two result scenes (bar chart and "vehicles found") frame by frame and re-recording the two narration lines that state these numbers with the same Piper voice (en_US-ryan-high). Everything else is unchanged from v2.
+
+The defense video (`PK-Traffic_Defense_Video_v3.mp4`) was rendered before the re-run and still shows the first-run values (GPT-4o MAE 0.540, 16% lower error for YOLO26, 14% for Qwen v3, recall 58%). The numbers in `source/build_video3.py` are already updated (0.519, 13%, 11%, 60%), so a rebuild will show the current values.
