@@ -1,6 +1,6 @@
 # Dataset annotations (PK-Traffic-1280)
 
-Only annotations are included. The images come from public web images and street-level driving videos whose licences do not allow redistribution.
+This folder holds the annotations only. **The images, with YOLO and COCO labels and per-image metadata, are on Kaggle: [PK-Traffic-1280](https://www.kaggle.com/datasets/hammadmehdi12/pk-traffic-1280).** Subset C images are CC BY 4.0; the Subset A and B images come from public web images and YouTube driving videos, belong to their owners, and are shared there for non-commercial research and teaching only.
 
 | Path | Format | Content |
 |---|---|---|

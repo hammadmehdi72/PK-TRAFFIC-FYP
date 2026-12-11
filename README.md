@@ -10,6 +10,7 @@
 ![Qwen2-VL](https://img.shields.io/badge/Qwen2--VL--7B-LoRA-5A9BFF)
 ![Streamlit](https://img.shields.io/badge/App-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![Status](https://img.shields.io/badge/Final%20Year%20Project-FCCU%202026-F0B640)
+[![Kaggle dataset](https://img.shields.io/badge/Dataset-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/datasets/hammadmehdi12/pk-traffic-1280)
 
 Final Year Project · Department of Computer Science · Forman Christian College (A Chartered University), Lahore
 **Hammad Mehdi** (261039023) · **Anique Bhatti** (261903413) · Advisor: **Umber Nisar**
@@ -66,6 +67,8 @@ In our test set, **367 of 3,941 vehicles (9.3%)** belong to the three classes CO
 ## Dataset: PK-Traffic-1280
 
 1,280 images, every vehicle labelled by hand with a bounding box in Roboflow, in 8 classes: car, motorcycle, auto-rickshaw, bus, truck, qingqi, donkey cart, bicycle.
+
+**Download the images and labels on Kaggle: [PK-Traffic-1280](https://www.kaggle.com/datasets/hammadmehdi12/pk-traffic-1280)** (1.19 GB: all 1,280 images, YOLO and COCO labels, per-image metadata with the train/val/test split, and the Subset B benchmark results). This repository keeps the labels only (`dataset/`).
 
 | Subset | Images | Vehicles | What it is | Used for |
 |---|---:|---:|---|---|
@@ -295,7 +298,7 @@ PK-Traffic-FYP/
 ├── benchmark/        zero-shot GPT-4o / Claude / Gemini querying, per-subset metrics, labelling helpers
 ├── dashboard/        live detector app (Streamlit) + saved benchmark tables
 ├── yolo26_v2/        next-model pipeline: frames → pre-labels → training → v1 vs v2 comparison
-├── dataset/          labels only: YOLO train/val labels, Subset B ground truth, Subset C COCO json, annotation guide
+├── dataset/          labels only (images on Kaggle): YOLO train/val labels, Subset B ground truth, Subset C COCO json, annotation guide
 ├── models/           yolo26_best.pt, qwen_vehicle_lora_v3.zip   (Git LFS)
 ├── video/            defense video v3, cartoon explainer v2, and the v3 source
 ├── poster/           final posters: 4 designs as 35 x 78 in standees and A1
@@ -389,7 +392,7 @@ Subset A is made of real web images of city streets, many of them small (median 
 <details>
 <summary><b>Can I download the images?</b></summary>
 
-The images are not included because they come from public web pictures and street videos whose licences do not allow redistribution. The repository shares all the annotations instead (`dataset/`).
+Yes, from Kaggle: [PK-Traffic-1280](https://www.kaggle.com/datasets/hammadmehdi12/pk-traffic-1280). This repository holds only the annotations (`dataset/`). On Kaggle the labels are CC BY 4.0 and the Subset C images are CC BY 4.0; the Subset A and B images belong to their original owners and are shared for non-commercial research and teaching only. See `LICENSE_AND_SOURCES.md` on the Kaggle page for every source.
 
 </details>
 
@@ -425,7 +428,7 @@ Use the citation in [`CITATION.cff`](CITATION.cff), or GitHub's "Cite this repos
 
 ## Data, footage and keys
 
-- **Images are not included.** Subsets A and B come from public web images and driving videos whose licences do not allow redistribution, so only the annotations are shared.
+- **Images are on Kaggle, not in this repository:** [PK-Traffic-1280](https://www.kaggle.com/datasets/hammadmehdi12/pk-traffic-1280). Subset C images are CC BY 4.0 (Roboflow Universe, saim-bhatti). Subsets A and B come from public web images and YouTube driving videos; they belong to their owners and are shared for non-commercial research and teaching only. Owners can ask for an image to be removed by opening an issue here.
 - **Demo footage** in the video and the vehicle photos come from public YouTube street videos and are used for demonstration only.
 - **No API keys are stored in this repository.** All scripts read keys from environment variables.
 
