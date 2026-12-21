@@ -31,6 +31,8 @@ Final Year Project · Department of Computer Science · Forman Christian College
 | **Working system** | A live detector app with tracking, count-once logic and heat maps, an 83-second defense video built from real model output, a 2-minute cartoon explainer with voice-over, and four poster designs |
 | **Honest limits** | Qingqis remain hard for every model (best: 8 of 26); the next model (YOLO26 v2) targets exactly that |
 
+**Think you can count better than the models?** [Play Beat the AI](https://hammadmehdi.site): open `BEAT_THE_AI.exe`, count each illustrated street in 4 seconds, and compare your score with the results below.
+
 ---
 
 ## Contents
